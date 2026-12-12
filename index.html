@@ -23,6 +23,7 @@
       --bg-card: #F2F2F7;
       --bg-input: #F2F2F7;
       --bg-btn: #F2F2F7;
+      --bg-sheet: #FFFFFF;
       --text-primary: #000000;
       --text-secondary: #8E8E93;
       --border-subtle: rgba(0, 0, 0, 0.08);
@@ -38,6 +39,7 @@
       --bg-card: #1C1C1E;
       --bg-input: #1C1C1E;
       --bg-btn: #1C1C1E;
+      --bg-sheet: #1C1C1E;
       --text-primary: #FFFFFF;
       --text-secondary: #8E8E93;
       --border-subtle: rgba(255, 255, 255, 0.12);
@@ -56,7 +58,8 @@
       user-select: none;
     }
 
-    input.task-input {
+    input.task-input,
+    input.cat-name-input {
       -webkit-user-select: text;
       user-select: text;
       -webkit-touch-callout: default;
@@ -87,17 +90,47 @@
       overflow: hidden;
     }
 
+    /* Header */
     .header {
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding-top: calc(env(safe-area-inset-top, 44px) + 18px);
-      padding-bottom: 14px;
+      padding-bottom: 12px;
       padding-left: 20px;
       padding-right: 20px;
       background-color: var(--bg-primary);
       z-index: 10;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .back-btn {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-btn);
+      color: var(--text-primary);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .back-btn.visible {
+      display: flex;
+    }
+
+    .back-btn:active {
+      transform: scale(0.92);
     }
 
     .header-title {
@@ -105,12 +138,16 @@
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
@@ -136,6 +173,7 @@
       height: 19px;
     }
 
+    /* Scroll Area */
     .task-scroll-area {
       flex: 1 1 auto;
       min-height: 0;
@@ -143,7 +181,7 @@
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
-      padding: 8px 20px 14px 20px;
+      padding: 6px 20px 14px 20px;
     }
 
     .task-scroll-area::-webkit-scrollbar {
@@ -158,6 +196,7 @@
       padding-top: 4px;
     }
 
+    /* Task Card */
     .task-card {
       position: relative;
       display: flex;
@@ -269,13 +308,92 @@
       stroke-linecap: round;
     }
 
+    /* Categories Folder Grid */
+    .categories-grid {
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .categories-grid.visible {
+      display: grid;
+    }
+
+    .folder-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 108px;
+      padding: 16px;
+      border-radius: 18px;
+      background-color: var(--bg-card);
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+
+    .folder-card:active {
+      transform: scale(0.97);
+    }
+
+    .folder-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .folder-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .folder-count {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .folder-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .folder-card.new-folder-card {
+      border: 1.5px dashed var(--checkbox-border);
+      background-color: transparent;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      color: var(--text-secondary);
+    }
+
+    .folder-card.new-folder-card span {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Empty State */
     .empty-state {
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 56px 24px;
+      padding: 48px 24px;
       color: var(--text-secondary);
     }
 
@@ -306,10 +424,11 @@
       font-size: 14px;
     }
 
-    .input-dock {
+    /* Bottom Dock: Pill Switcher + Add Task Row */
+    .bottom-dock {
       flex-shrink: 0;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       gap: 10px;
       padding-top: 10px;
       padding-left: 16px;
@@ -318,6 +437,49 @@
       background-color: var(--bg-primary);
       border-top: 1px solid var(--border-subtle);
       z-index: 10;
+    }
+
+    .pill-switcher-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .pill-switcher {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--bg-card);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .pill-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .pill-tab.active {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .input-row.hidden {
+      display: none;
     }
 
     .task-input {
@@ -353,6 +515,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      transition: transform 0.12s ease;
     }
 
     .add-btn:active {
@@ -365,6 +528,117 @@
       stroke: #FFFFFF;
       stroke-width: 2.5;
       stroke-linecap: round;
+    }
+
+    /* Category Picker & New Category Modal Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--bg-sheet);
+      border-radius: 22px;
+      padding: 18px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .modal-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .picker-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+
+    .picker-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background-color: var(--bg-card);
+      border: none;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .picker-item:active {
+      transform: scale(0.98);
+    }
+
+    .cat-name-input {
+      width: 100%;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      padding: 0 14px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .cat-name-input:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-btn {
+      flex: 1;
+      height: 42px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .modal-btn.cancel {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    .modal-btn.primary {
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
     }
 
     #dustCanvas {
@@ -380,7 +654,14 @@
 <body>
   <div class="app-shell" id="appShell">
     <header class="header">
-      <h1 class="header-title">Checklist</h1>
+      <div class="header-left">
+        <button class="back-btn" id="backBtn" type="button" aria-label="Back to Categories">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <h1 class="header-title" id="headerTitle">Checklist</h1>
+      </div>
       <div class="header-actions">
         <a
           class="icon-btn"
@@ -403,33 +684,70 @@
 
     <main class="task-scroll-area" id="taskScrollArea">
       <ul class="task-list" id="taskList"></ul>
+
+      <div class="categories-grid" id="categoriesGrid"></div>
+
       <div class="empty-state" id="emptyState">
         <div class="empty-icon">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="20 6 9 17 4 12"></polyline>
           </svg>
         </div>
-        <div class="empty-title">All clear</div>
-        <div class="empty-sub">Add a task below to get started.</div>
+        <div class="empty-title" id="emptyTitle">All clear</div>
+        <div class="empty-sub" id="emptySub">Add a task below to get started.</div>
       </div>
     </main>
 
-    <form class="input-dock" id="taskForm" autocomplete="off">
-      <input
-        type="text"
-        class="task-input"
-        id="taskInput"
-        placeholder="Add a task..."
-        aria-label="Add a task"
-        enterkeyhint="done"
-      />
-      <button type="submit" class="add-btn" aria-label="Add task">
-        <svg viewBox="0 0 24 24" fill="none">
-          <line x1="12" y1="5" x2="12" y2="19"></line>
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-        </svg>
-      </button>
-    </form>
+    <div class="bottom-dock">
+      <div class="pill-switcher-wrap">
+        <div class="pill-switcher" role="tablist" aria-label="View Switcher">
+          <button type="button" class="pill-tab active" id="tabMain" role="tab" aria-selected="true">Main Page</button>
+          <button type="button" class="pill-tab" id="tabCategories" role="tab" aria-selected="false">Categories</button>
+        </div>
+      </div>
+
+      <form class="input-row" id="taskForm" autocomplete="off">
+        <input
+          type="text"
+          class="task-input"
+          id="taskInput"
+          placeholder="Add a task..."
+          aria-label="Add a task"
+          enterkeyhint="done"
+        />
+        <button type="submit" class="add-btn" id="addBtn" aria-label="Add task">
+          <svg viewBox="0 0 24 24" fill="none">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Category Picker Modal (triggered by Press & Hold on + button) -->
+  <div class="modal-backdrop" id="pickerModal">
+    <div class="modal-sheet">
+      <div class="modal-title">Add to Category</div>
+      <div class="modal-sub" id="pickerSubtitle">Choose a folder for this item</div>
+      <div class="picker-list" id="pickerList"></div>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn cancel" id="pickerCancelBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Category Modal -->
+  <div class="modal-backdrop" id="newCatModal">
+    <div class="modal-sheet">
+      <div class="modal-title">New Category</div>
+      <div class="modal-sub">Create a custom folder (e.g. Pharmacy, Gym)</div>
+      <input type="text" class="cat-name-input" id="newCatInput" placeholder="Category name..." maxlength="28" />
+      <div class="modal-actions">
+        <button type="button" class="modal-btn cancel" id="newCatCancelBtn">Cancel</button>
+        <button type="button" class="modal-btn primary" id="newCatCreateBtn">Create</button>
+      </div>
+    </div>
   </div>
 
   <canvas id="dustCanvas"></canvas>
@@ -477,40 +795,90 @@
       })();
 
       const STORAGE_KEYS = {
-        TASKS: 'checklist_pwa_tasks_v6',
-        THEME: 'checklist_pwa_theme_v6'
+        TASKS: 'checklist_pwa_tasks_v7',
+        CATEGORIES: 'checklist_pwa_categories_v7',
+        THEME: 'checklist_pwa_theme_v7'
       };
 
+      const DEFAULT_CATEGORIES = [
+        { id: 'cat_groceries', name: 'Groceries', icon: '🛒' },
+        { id: 'cat_footwear', name: 'Footwear', icon: '👟' },
+        { id: 'cat_mobile', name: 'Mobile Accessories', icon: '📱' }
+      ];
+
       const DEFAULT_TASKS = [
-        { id: 't1', text: 'Tap the square checkbox on the left to mark a task complete', completed: false },
-        { id: 't2', text: 'Press and hold any task card for 0.5s to reveal the × remove button', completed: false },
-        { id: 't3', text: 'Tap the top-right × button to disintegrate the item into dust', completed: false },
-        { id: 't4', text: 'Type below to add new tasks or toggle dark mode at the top right', completed: false }
+        { id: 't1', text: 'Tap + to add to Main Page, or press & hold + to pick a category', completed: false, categoryId: null },
+        { id: 't2', text: 'Press and hold any task card for 0.5s to reveal the × remove button', completed: false, categoryId: null },
+        { id: 't3', text: 'Bread', completed: false, categoryId: 'cat_groceries' },
+        { id: 't4', text: 'Jam', completed: false, categoryId: 'cat_groceries' },
+        { id: 't5', text: 'Butter', completed: false, categoryId: 'cat_groceries' },
+        { id: 't6', text: 'Running shoes', completed: false, categoryId: 'cat_footwear' },
+        { id: 't7', text: 'USB-C braided cable', completed: false, categoryId: 'cat_mobile' }
       ];
 
       const appShell = document.getElementById('appShell');
+      const headerTitle = document.getElementById('headerTitle');
+      const backBtn = document.getElementById('backBtn');
       const taskScrollArea = document.getElementById('taskScrollArea');
       const taskListEl = document.getElementById('taskList');
+      const categoriesGrid = document.getElementById('categoriesGrid');
       const emptyStateEl = document.getElementById('emptyState');
+      const emptyTitle = document.getElementById('emptyTitle');
+      const emptySub = document.getElementById('emptySub');
+      const tabMain = document.getElementById('tabMain');
+      const tabCategories = document.getElementById('tabCategories');
       const taskForm = document.getElementById('taskForm');
       const taskInput = document.getElementById('taskInput');
+      const addBtn = document.getElementById('addBtn');
       const themeToggle = document.getElementById('themeToggle');
       const themeIcon = document.getElementById('themeIcon');
       const themeColorMeta = document.getElementById('themeColorMeta');
+
+      const pickerModal = document.getElementById('pickerModal');
+      const pickerSubtitle = document.getElementById('pickerSubtitle');
+      const pickerList = document.getElementById('pickerList');
+      const pickerCancelBtn = document.getElementById('pickerCancelBtn');
+
+      const newCatModal = document.getElementById('newCatModal');
+      const newCatInput = document.getElementById('newCatInput');
+      const newCatCancelBtn = document.getElementById('newCatCancelBtn');
+      const newCatCreateBtn = document.getElementById('newCatCreateBtn');
+
       const dustCanvas = document.getElementById('dustCanvas');
       const ctx = dustCanvas.getContext('2d');
 
+      let categories = loadCategories();
       let tasks = loadTasks();
       let isDark = loadTheme();
+      let activeTab = 'main'; // 'main' | 'categories'
+      let selectedCategoryId = null; // null when viewing folder grid; category id when inside a folder
       let activeDeleteCardId = null;
+      let suppressNextAddClick = false;
 
       document.addEventListener('selectstart', (e) => {
-        if (e.target !== taskInput) e.preventDefault();
+        if (e.target !== taskInput && e.target !== newCatInput) e.preventDefault();
       });
 
       document.addEventListener('contextmenu', (e) => {
-        if (e.target !== taskInput) e.preventDefault();
+        if (e.target !== taskInput && e.target !== newCatInput) e.preventDefault();
       });
+
+      function loadCategories() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.CATEGORIES);
+          if (raw === null) return [...DEFAULT_CATEGORIES];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_CATEGORIES];
+        } catch (_) {
+          return [...DEFAULT_CATEGORIES];
+        }
+      }
+
+      function saveCategories() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(categories));
+        } catch (_) {}
+      }
 
       function loadTasks() {
         try {
@@ -591,6 +959,29 @@
       }
       window.addEventListener('resize', syncViewportHeight);
 
+      /* ---------------- Navigation & Pill Switcher ---------------- */
+      function switchTab(tab) {
+        closeAllDeleteBadges(null);
+        activeTab = tab;
+        if (tab === 'main') {
+          selectedCategoryId = null;
+        }
+        render();
+      }
+
+      tabMain.addEventListener('click', () => switchTab('main'));
+      tabCategories.addEventListener('click', () => {
+        selectedCategoryId = null;
+        switchTab('categories');
+      });
+
+      backBtn.addEventListener('click', () => {
+        closeAllDeleteBadges(null);
+        selectedCategoryId = null;
+        render();
+      });
+
+      /* ---------------- Delete Badge Helpers ---------------- */
       function closeAllDeleteBadges(exceptId = null) {
         activeDeleteCardId = exceptId;
         document.querySelectorAll('.task-card.show-delete').forEach((el) => {
@@ -606,11 +997,107 @@
         }
       });
 
-      function renderTasks() {
-        taskListEl.innerHTML = '';
-        emptyStateEl.classList.toggle('visible', tasks.length === 0);
+      /* ---------------- Render View ---------------- */
+      function render() {
+        tabMain.classList.toggle('active', activeTab === 'main');
+        tabMain.setAttribute('aria-selected', activeTab === 'main' ? 'true' : 'false');
+        tabCategories.classList.toggle('active', activeTab === 'categories');
+        tabCategories.setAttribute('aria-selected', activeTab === 'categories' ? 'true' : 'false');
 
-        tasks.forEach((task) => {
+        const isCategoryFolderOverview = activeTab === 'categories' && !selectedCategoryId;
+        const activeCat = selectedCategoryId
+          ? categories.find((c) => c.id === selectedCategoryId)
+          : null;
+
+        // Header title & back button
+        if (activeTab === 'main') {
+          headerTitle.textContent = 'Checklist';
+          backBtn.classList.remove('visible');
+          taskInput.placeholder = 'Add a task...';
+        } else if (activeCat) {
+          headerTitle.textContent = activeCat.name;
+          backBtn.classList.add('visible');
+          taskInput.placeholder = `Add to ${activeCat.name}...`;
+        } else {
+          headerTitle.textContent = 'Categories';
+          backBtn.classList.remove('visible');
+        }
+
+        // Input bar visibility (shown on Main Page and inside a specific Category folder)
+        taskForm.classList.toggle('hidden', isCategoryFolderOverview);
+
+        // Toggle between Task List and Category Folders Grid
+        if (isCategoryFolderOverview) {
+          taskListEl.style.display = 'none';
+          emptyStateEl.classList.remove('visible');
+          categoriesGrid.classList.add('visible');
+          renderCategoriesGrid();
+          return;
+        }
+
+        categoriesGrid.classList.remove('visible');
+        taskListEl.style.display = 'flex';
+
+        const visibleTasks = tasks.filter((t) =>
+          activeTab === 'main' ? !t.categoryId : t.categoryId === selectedCategoryId
+        );
+
+        renderTaskList(visibleTasks, activeCat);
+      }
+
+      function renderCategoriesGrid() {
+        categoriesGrid.innerHTML = '';
+
+        categories.forEach((cat) => {
+          const remainingCount = tasks.filter((t) => t.categoryId === cat.id && !t.completed).length;
+
+          const card = document.createElement('div');
+          card.className = 'folder-card';
+          card.innerHTML = `
+            <div class="folder-top">
+              <div class="folder-icon">${cat.icon || '📁'}</div>
+              <div class="folder-count">${remainingCount}</div>
+            </div>
+            <div class="folder-name">${escapeHtml(cat.name)}</div>
+          `;
+
+          card.addEventListener('click', () => {
+            selectedCategoryId = cat.id;
+            render();
+          });
+
+          categoriesGrid.appendChild(card);
+        });
+
+        // "+ New Category" card
+        const addFolderCard = document.createElement('div');
+        addFolderCard.className = 'folder-card new-folder-card';
+        addFolderCard.innerHTML = `
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>New Category</span>
+        `;
+        addFolderCard.addEventListener('click', openNewCategoryModal);
+        categoriesGrid.appendChild(addFolderCard);
+      }
+
+      function renderTaskList(visibleTasks, activeCat) {
+        taskListEl.innerHTML = '';
+
+        if (visibleTasks.length === 0) {
+          emptyStateEl.classList.add('visible');
+          emptyTitle.textContent = activeCat ? `No ${activeCat.name} items` : 'All clear';
+          emptySub.textContent = activeCat
+            ? `Type below to add items to ${activeCat.name}.`
+            : 'Add a task below, or hold + to assign a category.';
+          return;
+        }
+
+        emptyStateEl.classList.remove('visible');
+
+        visibleTasks.forEach((task) => {
           const li = document.createElement('li');
           li.className = 'task-card' + (task.completed ? ' completed' : '');
           li.dataset.id = task.id;
@@ -694,25 +1181,137 @@
         });
       }
 
-      taskForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const text = taskInput.value.trim();
-        if (!text) return;
+      /* ---------------- Add Task & Long-Press + Category Assignment ---------------- */
+      function addTaskItem(text, targetCategoryId) {
+        const clean = text.trim();
+        if (!clean) return;
 
         closeAllDeleteBadges(null);
         tasks.push({
           id: 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          text,
-          completed: false
+          text: clean,
+          completed: false,
+          categoryId: targetCategoryId || null
         });
         saveTasks();
         taskInput.value = '';
-        renderTasks();
+        render();
         requestAnimationFrame(() => {
           taskScrollArea.scrollTo({ top: taskScrollArea.scrollHeight, behavior: 'smooth' });
         });
+      }
+
+      taskForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (suppressNextAddClick) {
+          suppressNextAddClick = false;
+          return;
+        }
+        const targetCat = activeTab === 'categories' ? selectedCategoryId : null;
+        addTaskItem(taskInput.value, targetCat);
       });
 
+      // Press & Hold on + button opens category picker
+      let addHoldTimer = null;
+
+      addBtn.addEventListener('pointerdown', () => {
+        suppressNextAddClick = false;
+        addHoldTimer = setTimeout(() => {
+          addHoldTimer = null;
+          suppressNextAddClick = true;
+          openCategoryPicker();
+        }, 450);
+      });
+
+      const clearAddHold = () => {
+        if (addHoldTimer) {
+          clearTimeout(addHoldTimer);
+          addHoldTimer = null;
+        }
+      };
+
+      addBtn.addEventListener('pointerup', clearAddHold);
+      addBtn.addEventListener('pointercancel', clearAddHold);
+      addBtn.addEventListener('pointerleave', clearAddHold);
+
+      function openCategoryPicker() {
+        const pendingText = taskInput.value.trim();
+        pickerSubtitle.textContent = pendingText
+          ? `Assign "${pendingText}" to a category`
+          : 'Pick a category to open or assign your next task';
+
+        pickerList.innerHTML = '';
+
+        categories.forEach((cat) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'picker-item';
+          btn.innerHTML = `<span>${cat.icon || '📁'} &nbsp;${escapeHtml(cat.name)}</span><span>→</span>`;
+          btn.addEventListener('click', () => {
+            closeCategoryPicker();
+            if (pendingText) {
+              addTaskItem(pendingText, cat.id);
+            } else {
+              activeTab = 'categories';
+              selectedCategoryId = cat.id;
+              render();
+              taskInput.focus();
+            }
+          });
+          pickerList.appendChild(btn);
+        });
+
+        pickerModal.classList.add('open');
+      }
+
+      function closeCategoryPicker() {
+        pickerModal.classList.remove('open');
+      }
+
+      pickerCancelBtn.addEventListener('click', closeCategoryPicker);
+      pickerModal.addEventListener('click', (e) => {
+        if (e.target === pickerModal) closeCategoryPicker();
+      });
+
+      /* ---------------- New Category Modal ---------------- */
+      function openNewCategoryModal() {
+        newCatInput.value = '';
+        newCatModal.classList.add('open');
+        setTimeout(() => newCatInput.focus(), 60);
+      }
+
+      function closeNewCategoryModal() {
+        newCatModal.classList.remove('open');
+      }
+
+      newCatCancelBtn.addEventListener('click', closeNewCategoryModal);
+      newCatModal.addEventListener('click', (e) => {
+        if (e.target === newCatModal) closeNewCategoryModal();
+      });
+
+      newCatCreateBtn.addEventListener('click', () => {
+        const name = newCatInput.value.trim();
+        if (!name) return;
+        const newCat = {
+          id: 'cat_' + Date.now(),
+          name,
+          icon: '📁'
+        };
+        categories.push(newCat);
+        saveCategories();
+        closeNewCategoryModal();
+        render();
+      });
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* ---------------- Thanos-Snap Dust Disintegration ---------------- */
       let particles = [];
       let animFrameId = null;
 
@@ -755,7 +1354,7 @@
         setTimeout(() => {
           tasks = tasks.filter((t) => t.id !== taskId);
           saveTasks();
-          renderTasks();
+          render();
         }, 160);
 
         if (!animFrameId) runParticleLoop();
@@ -802,7 +1401,7 @@
 
       applyTheme();
       syncViewportHeight();
-      renderTasks();
+      render();
     })();
   </script>
 </body>
