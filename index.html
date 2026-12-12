@@ -10,8 +10,13 @@
   <meta name="theme-color" content="#FFFFFF" id="themeColorMeta" />
   <title>Checklist</title>
 
-  <!-- Embedded SVG App Icon for Home Screen -->
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231C1C1E'/%3E%3Crect x='46' y='46' width='88' height='88' rx='22' fill='%2334C759'/%3E%3Cpath d='M68 92l15 15 30-32' fill='none' stroke='%23FFFFFF' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <!-- Base64-encoded SVG + runtime Canvas PNG generator for iOS Home Screen Checkmark Icon -->
+  <link
+    rel="apple-touch-icon"
+    id="appleTouchIcon"
+    sizes="180x180"
+    href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMTgwIDE4MCI+PHJlY3Qgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHJ4PSI0MCIgZmlsbD0iIzFDMUMxRSIvPjxyZWN0IHg9IjQ2IiB5PSI0NiIgd2lkdGg9Ijg4IiBoZWlnaHQ9Ijg4IiByeD0iMjIiIGZpbGw9IiMzNEM3NTkiLz48cGF0aCBkPSJNNjggOTJsMTUgMTUgMzAtMzIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIxMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+"
+  />
 
   <style>
     :root {
@@ -26,7 +31,7 @@
       --accent-green: #34C759;
       --accent-blue: #007AFF;
       --accent-red: #FF3B30;
-      --theme-ease: 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      --theme-ease: 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     html.dark,
@@ -80,23 +85,13 @@
       transition: background-color var(--theme-ease), color var(--theme-ease);
     }
 
-    /* Cross-fade overlay for silky theme switching */
-    .theme-fade-overlay {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 9998;
-      opacity: 0;
-      transition: opacity 0.28s ease-out;
-    }
-
-    /* Top Safe-Area + Header explicitly bound to --bg-primary */
+    /* Top Safe-Area + Header positioned cleanly below iOS status bar without blur/ghosting */
     .header {
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: calc(env(safe-area-inset-top, 20px) + 14px);
+      padding-top: calc(env(safe-area-inset-top, 20px) + 22px);
       padding-bottom: 14px;
       padding-left: calc(env(safe-area-inset-left, 0px) + 20px);
       padding-right: calc(env(safe-area-inset-right, 0px) + 20px);
@@ -148,12 +143,12 @@
     .icon-btn svg {
       width: 19px;
       height: 19px;
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
 
     .icon-btn.theme-spin svg {
       transform: rotate(180deg) scale(0.85);
-      opacity: 0.4;
+      opacity: 0.45;
     }
 
     /* Independent scrollable task area */
@@ -435,8 +430,6 @@
   </style>
 </head>
 <body>
-  <div class="theme-fade-overlay" id="themeFadeOverlay"></div>
-
   <div class="app-shell" id="appShell">
     <header class="header" id="appHeader">
       <h1 class="header-title">Checklist</h1>
@@ -503,10 +496,54 @@
 
   <script>
     (function () {
+      /* ---------------- Generate 180x180 PNG Apple Touch Icon at Runtime ---------------- */
+      (function generateAppleTouchIcon() {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 180;
+          canvas.height = 180;
+          const c = canvas.getContext('2d');
+          if (!c) return;
+
+          // Dark background
+          c.fillStyle = '#1C1C1E';
+          c.fillRect(0, 0, 180, 180);
+
+          // Green rounded square badge
+          const x = 44, y = 44, w = 92, h = 92, r = 22;
+          c.fillStyle = '#34C759';
+          c.beginPath();
+          c.moveTo(x + r, y);
+          c.arcTo(x + w, y, x + w, y + h, r);
+          c.arcTo(x + w, y + h, x, y + h, r);
+          c.arcTo(x, y + h, x, y, r);
+          c.arcTo(x, y, x + w, y, r);
+          c.closePath();
+          c.fill();
+
+          // White checkmark
+          c.strokeStyle = '#FFFFFF';
+          c.lineWidth = 12;
+          c.lineCap = 'round';
+          c.lineJoin = 'round';
+          c.beginPath();
+          c.moveTo(67, 92);
+          c.lineTo(83, 108);
+          c.lineTo(114, 74);
+          c.stroke();
+
+          const pngDataUrl = canvas.toDataURL('image/png');
+          const linkEl = document.getElementById('appleTouchIcon');
+          if (linkEl && pngDataUrl.startsWith('data:image/png')) {
+            linkEl.setAttribute('href', pngDataUrl);
+          }
+        } catch (_) {}
+      })();
+
       const STORAGE_KEYS = {
-        TASKS: 'checklist_pwa_tasks_v2',
-        THEME: 'checklist_pwa_theme_v2',
-        DRAFT: 'checklist_pwa_draft_v2'
+        TASKS: 'checklist_pwa_tasks_v3',
+        THEME: 'checklist_pwa_theme_v3',
+        DRAFT: 'checklist_pwa_draft_v3'
       };
 
       const DEFAULT_TASKS = [
@@ -525,7 +562,6 @@
       const themeToggle = document.getElementById('themeToggle');
       const themeIcon = document.getElementById('themeIcon');
       const themeColorMeta = document.getElementById('themeColorMeta');
-      const themeFadeOverlay = document.getElementById('themeFadeOverlay');
       const dustCanvas = document.getElementById('dustCanvas');
       const ctx = dustCanvas.getContext('2d');
 
@@ -565,7 +601,7 @@
         } catch (_) {}
       }
 
-      /* ---------------- Smooth Cross-Fade Theme Engine ---------------- */
+      /* ---------------- Pure CSS Theme Transition (No Ghosting Overlay) ---------------- */
       function updateThemeIcon() {
         if (isDark) {
           themeIcon.innerHTML =
@@ -584,26 +620,13 @@
       }
 
       function applyTheme(animate) {
-        const prevBg = isDark ? '#FFFFFF' : '#000000';
         const nextBg = isDark ? '#000000' : '#FFFFFF';
 
         if (animate) {
-          // Brief cross-fade veil prevents any harsh snap across header, status bar, and cards
-          themeFadeOverlay.style.transition = 'none';
-          themeFadeOverlay.style.backgroundColor = prevBg;
-          themeFadeOverlay.style.opacity = '0.32';
           themeToggle.classList.add('theme-spin');
-
-          requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-              themeFadeOverlay.style.transition = 'opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1)';
-              themeFadeOverlay.style.opacity = '0';
-            });
-          });
-
           setTimeout(() => {
             themeToggle.classList.remove('theme-spin');
-          }, 260);
+          }, 240);
         }
 
         document.documentElement.classList.toggle('dark', isDark);
@@ -652,7 +675,6 @@
         }, 60);
       });
 
-      // Persist input draft
       try {
         const savedDraft = localStorage.getItem(STORAGE_KEYS.DRAFT);
         if (savedDraft) taskInput.value = savedDraft;
@@ -699,7 +721,6 @@
             li.classList.add('show-delete');
           }
 
-          // Checkbox button
           const checkboxBtn = document.createElement('button');
           checkboxBtn.type = 'button';
           checkboxBtn.className = 'checkbox-btn';
@@ -716,12 +737,10 @@
             li.classList.toggle('completed', task.completed);
           });
 
-          // Task text
           const textSpan = document.createElement('span');
           textSpan.className = 'task-text';
           textSpan.textContent = task.text;
 
-          // Top-right red delete badge
           const deleteBtn = document.createElement('button');
           deleteBtn.type = 'button';
           deleteBtn.className = 'delete-badge';
@@ -740,7 +759,6 @@
             disintegrateAndRemove(li, task.id);
           });
 
-          // Zero-shake 0.5s press-and-hold detection
           let holdTimer = null;
           let startX = 0;
           let startY = 0;
@@ -846,7 +864,6 @@
             color = textColor;
           }
 
-          // Left-to-right staggered disintegration delay
           const delay = rx * 14;
           particles.push({
             x,
@@ -919,7 +936,7 @@
       /* ---------------- Offline Service Worker ---------------- */
       if ('serviceWorker' in navigator) {
         const swCode = `
-          const CACHE_NAME = 'checklist-offline-v2';
+          const CACHE_NAME = 'checklist-offline-v3';
           self.addEventListener('install', (e) => {
             self.skipWaiting();
             e.waitUntil(
