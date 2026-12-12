@@ -1,18 +1,18 @@
-# Checklist — Offline Web App
+# Checklist — Offline Mobile Web App
 
-A minimalist, offline-ready iOS-style checklist web application built specifically for the ** (`414px × 896px`)** viewport, featuring tactile square checkboxes, zero-shake press-and-hold deletion, and a Thanos-snap dust disintegration effect.
+A minimalist, offline-ready mobile checklist web application featuring tactile square checkboxes, zero-shake press-and-hold deletion, and a Thanos-snap dust disintegration effect.
 
 ## Features
 
-- ** Mobile-First Design:** Tailored to the `414px × 896px` screen ratio with a simulated  bezel on desktop and seamless full-bleed scaling on mobile screens.
-- **Tactile Square Checkboxes:** Tap any `24px × 24px` rounded square checkbox (or row) to mark a task complete with iOS green (`#34C759`) feedback and clean strikethrough typography.
+- **Mobile-First Design:** Tailored to a `414px × 896px` mobile viewport with a clean device frame on desktop and seamless full-bleed scaling on phones.
+- **Tactile Square Checkboxes:** Tap any `24px × 24px` rounded square checkbox (or row) to mark a task complete with vibrant green (`#34C759`) feedback and clean strikethrough typography.
 - **Zero-Shake Press & Hold to Delete:** Press and hold (`450ms`) on any checklist card to reveal a floating red trash badge on the top-right corner without jarring shake animations.
 - **Thanos-Snap Dust Disintegration:** Deleting an item sweeps a left-to-right dissolve across the card while emitting theme-matched ash and paper dust particles before smoothly collapsing the row.
-- **iOS Light & Dark Mode:** Toggle between crisp iOS Light Mode and true-black iOS Dark Mode from the top-right header icon.
-- **100% Offline & Local Storage Persistence:**
-  - Zero external network dependencies (uses native Apple system fonts and inline SVG icons).
+- **Light & Dark Mode:** Toggle between crisp Light Mode and true-black Dark Mode from the top-right header icon.
+- **Offline & Local Storage Persistence:**
+  - Zero external network dependencies (uses native system fonts and inline SVG icons).
   - Automatically saves tasks, theme preference, and unsent input drafts in `localStorage`.
-  - Includes iOS Safari PWA standalone meta tags and a cache-first Service Worker so it works offline even when added to an iPhone Home Screen.
+  - Includes Progressive Web App (PWA) standalone meta tags and a cache-first Service Worker so it works offline even when added to your phone's Home Screen.
 
 ## How to Use
 
