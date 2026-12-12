@@ -1,23 +1,26 @@
-# Checklist — Offline Mobile Web App
+# Checklist PWA
 
-A minimalist, offline-ready mobile checklist web application featuring tactile square checkboxes, zero-shake press-and-hold deletion, and a Thanos-snap dust disintegration effect.
+A mobile-first, gesture-driven Checklist Progressive Web App built with HTML5, CSS, and Vanilla JavaScript, persisting state in `localStorage`.
 
 ## Features
 
-- **Mobile-First Design:** Tailored to a `414px × 896px` mobile viewport with a clean device frame on desktop and seamless full-bleed scaling on phones.
-- **Tactile Square Checkboxes:** Tap any `24px × 24px` rounded square checkbox (or row) to mark a task complete with vibrant green (`#34C759`) feedback and clean strikethrough typography.
-- **Zero-Shake Press & Hold to Delete:** Press and hold (`450ms`) on any checklist card to reveal a floating red trash badge on the top-right corner without jarring shake animations.
-- **Thanos-Snap Dust Disintegration:** Deleting an item sweeps a left-to-right dissolve across the card while emitting theme-matched ash and paper dust particles before smoothly collapsing the row.
-- **Light & Dark Mode:** Toggle between crisp Light Mode and true-black Dark Mode from the top-right header icon.
-- **Offline & Local Storage Persistence:**
-  - Zero external network dependencies (uses native system fonts and inline SVG icons).
-  - Automatically saves tasks, theme preference, and unsent input drafts in `localStorage`.
-  - Includes Progressive Web App (PWA) standalone meta tags and a cache-first Service Worker so it works offline even when added to your phone's Home Screen.
+* **Two-View Navigation (`Main Page` & `Categories`):** Switch between your general task list and organized category folders via the bottom pill switcher.
+* **Custom Emoji Categories:** Create folders with any emoji from your device keyboard, view remaining task counts per folder, and tap a folder's emoji badge to edit its name or emoji, or delete the category.
+* **Press & Hold `+` Category Assignment:** Tap `+` to add a task directly to the active list, or press and hold `+` (`450ms`) to pick a category folder.
+* **Long-Press Task Removal & Thanos Dust Animation:** Press and hold any task card (`480ms`) to reveal the corner `×` badge; tapping `×` disintegrates the card into drifting canvas particles.
+* **Persistent Dark & Light Theme:** Toggle between light and dark mode with automatic system-preference fallback and `localStorage` persistence.
+* **Gesture & Selection Lock:** Prevents accidental text selection and context menus outside input fields, with `visualViewport` height syncing for mobile keyboards.
 
-## How to Use
+## Tech Stack
 
-1. **Complete a Task:** Tap the square checkbox on the left of any item to turn it green.
-2. **Reveal Delete Option:** Press and hold any checklist card for `0.45s` until the red trash icon appears in the top-right corner.
-3. **Disintegrate & Remove:** Tap the top-right red trash icon to turn the card into drifting dust. Tap anywhere else to dismiss the delete icon.
-4. **Add New Tasks:** Type into the bottom `Add a task...` input bar and tap the blue up-arrow button (or press `Enter`).
-5. **Switch Themes:** Tap the moon/sun button in the top-right header to toggle Dark Mode.
+* **Markup & Styling:** HTML5, CSS3 custom properties, safe-area inset handling, and `visualViewport` layout syncing
+* **Scripting:** Vanilla JavaScript (`ES6+`) and HTML5 `<canvas>` particle animation
+* **Storage:** Browser `localStorage` for tasks, categories, and theme preference
+
+## Usage
+
+1. Open the app in a mobile or desktop browser (or add it to your Home Screen as a PWA).
+2. Type a task in **Add a task...** and tap **`+`** to add it to **Main Page** (or to the currently opened category folder).
+3. **Press and hold `+`** to open the **Add to Category** picker and assign a task to a specific folder.
+4. Tap **Categories** in the bottom pill bar to browse folders, tap **`New Category`** to add a folder with a custom keyboard emoji, or tap a folder's emoji badge to rename, change its emoji, or delete it.
+5. **Press and hold** a task card to reveal its **`×`** button and trigger the dust disintegration effect.
