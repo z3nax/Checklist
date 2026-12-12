@@ -28,16 +28,33 @@
             --bg-screen: #F2F2F7;
             --bg-card: #FFFFFF;
             --bg-input: #E5E5EA;
-            --bg-footer: rgba(242, 242, 247, 0.94);
-            --text-primary: #1C1C1E;
-            --text-secondary: #8E8E93;
-            --border-card: #E5E5EA;
-            --border-checkbox: #C7C7CC;
+            --bg-footer: rgba(242, 242, 247, 0.96);
+            --text-primary: #000000;
+            --text-secondary: #6E6E73;
+            --border-card: rgba(60, 60, 67, 0.12);
+            --border-checkbox: #B8B8BE;
             --shell-border: rgba(0, 0, 0, 0.08);
             --icon-btn-bg: #FFFFFF;
-            --icon-btn-border: #E5E5EA;
-            --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-            --card-armed-shadow: 0 6px 18px rgba(255, 59, 48, 0.14);
+            --icon-btn-border: rgba(60, 60, 67, 0.12);
+            --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.045);
+            --card-armed-shadow: 0 6px 18px rgba(255, 59, 48, 0.16);
+        }
+
+        body.dark-mode {
+            --outer-bg: #09090B;
+            --bg-screen: #000000;
+            --bg-card: #1C1C1E;
+            --bg-input: #2C2C2E;
+            --bg-footer: rgba(0, 0, 0, 0.96);
+            --text-primary: #FFFFFF;
+            --text-secondary: #98989F;
+            --border-card: #2C2C2E;
+            --border-checkbox: #545458;
+            --shell-border: rgba(255, 255, 255, 0.08);
+            --icon-btn-bg: #1C1C1E;
+            --icon-btn-border: #2C2C2E;
+            --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            --card-armed-shadow: 0 6px 20px rgba(255, 69, 58, 0.25);
         }
 
         body.dark-mode {
@@ -121,7 +138,7 @@
         .app-header {
             position: sticky;
             top: 0;
-            padding: calc(18px + env(safe-area-inset-top, 0px)) 20px 12px 20px;
+            padding: calc(16px + env(safe-area-inset-top, 0px)) 20px 10px 20px;
             background-color: var(--bg-screen);
             display: flex;
             align-items: center;
@@ -129,6 +146,15 @@
             flex-shrink: 0;
             z-index: 20;
             transition: background-color 0.22s ease;
+        }
+
+        .app-title {
+            margin: 0;
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: -0.65px;
+            line-height: 1.08;
+            color: var(--text-primary);
         }
 
         .app-title {
@@ -190,7 +216,7 @@
             min-height: 0;
             overflow-y: auto;
             overflow-x: visible;
-            padding: 12px 20px 28px 20px;
+            padding: 10px 20px 24px 20px;
             position: relative;
             -webkit-overflow-scrolling: touch;
         }
@@ -254,7 +280,7 @@
            ========================================================= */
         .task-slot {
             position: relative;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
             overflow: visible;
             transition: max-height 0.22s cubic-bezier(0.4, 0, 0.2, 1),
                         margin-bottom 0.22s cubic-bezier(0.4, 0, 0.2, 1),
@@ -277,8 +303,8 @@
             position: relative;
             background-color: var(--bg-card);
             border: 1px solid var(--border-card);
-            border-radius: 14px;
-            padding: 14px 16px;
+            border-radius: 16px;
+            padding: 15px 16px;
             display: flex;
             align-items: center;
             gap: 14px;
@@ -340,12 +366,13 @@
 
         .task-text {
             flex: 1;
-            font-size: 15.5px;
-            font-weight: 500;
-            line-height: 1.38;
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.35;
+            letter-spacing: -0.2px;
             color: var(--text-primary);
             word-break: break-word;
-            padding-right: 4px;
+            padding-right: 2px;
             pointer-events: none;
             transition: color 0.2s ease;
         }
@@ -409,7 +436,7 @@
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border-top: 1px solid var(--border-card);
-            padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 0px)) 16px;
+            padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px)) 16px;
             z-index: 30;
             transition: background-color 0.22s ease, border-color 0.22s ease;
         }
@@ -417,16 +444,17 @@
         .add-form {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
         .task-input {
             flex: 1;
+            height: 44px;
             background-color: var(--bg-input);
             color: var(--text-primary);
             border: 1px solid transparent;
             border-radius: 9999px;
-            padding: 11px 18px;
+            padding: 0 18px;
             font-size: 16px;
             outline: none;
             transition: background-color 0.22s ease, color 0.22s ease, border-color 0.2s ease;
@@ -441,8 +469,8 @@
         }
 
         .add-btn {
-            width: 42px;
-            height: 42px;
+            width: 44px;
+            height: 44px;
             border-radius: 9999px;
             background-color: #007AFF;
             color: #FFFFFF;
@@ -452,7 +480,7 @@
             justify-content: center;
             flex-shrink: 0;
             cursor: pointer;
-            box-shadow: 0 3px 10px rgba(0, 122, 255, 0.3);
+            box-shadow: 0 3px 10px rgba(0, 122, 255, 0.28);
             transition: transform 0.15s ease, background-color 0.15s ease;
         }
 
