@@ -10,7 +10,6 @@
   <meta name="theme-color" content="#FFFFFF" id="themeColorMeta" />
   <title>Checklist</title>
 
-  <!-- Base64-encoded SVG + runtime Canvas PNG generator for iOS Home Screen Checkmark Icon -->
   <link
     rel="apple-touch-icon"
     id="appleTouchIcon"
@@ -31,7 +30,6 @@
       --accent-green: #34C759;
       --accent-blue: #007AFF;
       --accent-red: #FF3B30;
-      --theme-ease: 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     html.dark,
@@ -46,7 +44,6 @@
       --checkbox-border: #48484A;
     }
 
-    /* Disable text selection, copy callouts, and magnifying glass across the entire UI */
     *,
     *::before,
     *::after {
@@ -54,16 +51,15 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-      -webkit-touch-callout: none !important;
-      -webkit-user-select: none !important;
-      user-select: none !important;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
     }
 
-    /* Allow selection only inside the text input field */
     input.task-input {
-      -webkit-user-select: text !important;
-      user-select: text !important;
-      -webkit-touch-callout: default !important;
+      -webkit-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
     }
 
     html,
@@ -73,17 +69,15 @@
       overflow: hidden;
       background-color: var(--bg-primary);
       color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
-      transition: background-color var(--theme-ease), color var(--theme-ease);
     }
 
-    /* Full-bleed locked flex container that dynamically tracks visualViewport height */
     .app-shell {
       position: fixed;
       inset: 0;
       width: 100%;
-      max-width: 414px;
+      max-width: 480px;
       height: 100%;
       margin: 0 auto;
       display: flex;
@@ -91,10 +85,8 @@
       background-color: var(--bg-primary);
       color: var(--text-primary);
       overflow: hidden;
-      transition: background-color var(--theme-ease), color var(--theme-ease);
     }
 
-    /* Header shifted down cleanly below the iOS status bar so there is zero top overlap/blur */
     .header {
       flex-shrink: 0;
       display: flex;
@@ -102,12 +94,10 @@
       justify-content: space-between;
       padding-top: calc(env(safe-area-inset-top, 44px) + 18px);
       padding-bottom: 14px;
-      padding-left: calc(env(safe-area-inset-left, 0px) + 20px);
-      padding-right: calc(env(safe-area-inset-right, 0px) + 20px);
+      padding-left: 20px;
+      padding-right: 20px;
       background-color: var(--bg-primary);
-      color: var(--text-primary);
       z-index: 10;
-      transition: background-color var(--theme-ease), color var(--theme-ease);
     }
 
     .header-title {
@@ -115,8 +105,6 @@
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.15;
-      color: var(--text-primary);
-      transition: color var(--theme-ease);
     }
 
     .header-actions {
@@ -137,11 +125,6 @@
       justify-content: center;
       cursor: pointer;
       text-decoration: none;
-      transition:
-        transform 0.15s ease,
-        background-color var(--theme-ease),
-        border-color var(--theme-ease),
-        color var(--theme-ease);
     }
 
     .icon-btn:active {
@@ -151,15 +134,8 @@
     .icon-btn svg {
       width: 19px;
       height: 19px;
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
 
-    .icon-btn.theme-spin svg {
-      transform: rotate(180deg) scale(0.85);
-      opacity: 0.45;
-    }
-
-    /* Independent scrollable task area */
     .task-scroll-area {
       flex: 1 1 auto;
       min-height: 0;
@@ -167,9 +143,7 @@
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
-      padding: 8px 20px 16px 20px;
-      background-color: var(--bg-primary);
-      transition: background-color var(--theme-ease);
+      padding: 8px 20px 14px 20px;
     }
 
     .task-scroll-area::-webkit-scrollbar {
@@ -184,7 +158,6 @@
       padding-top: 4px;
     }
 
-    /* Task Card */
     .task-card {
       position: relative;
       display: flex;
@@ -195,10 +168,7 @@
       border-radius: 16px;
       overflow: visible;
       touch-action: pan-y;
-      transition:
-        background-color var(--theme-ease),
-        transform 0.18s ease,
-        opacity 0.25s ease;
+      transition: transform 0.15s ease;
     }
 
     .task-card.pressing {
@@ -210,7 +180,6 @@
       pointer-events: none;
     }
 
-    /* Rounded Square Checkbox */
     .checkbox-btn {
       flex-shrink: 0;
       width: 24px;
@@ -223,10 +192,6 @@
       justify-content: center;
       cursor: pointer;
       padding: 0;
-      transition:
-        background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.14s ease;
     }
 
     .checkbox-btn:active {
@@ -247,16 +212,12 @@
       stroke-linejoin: round;
       fill: none;
       opacity: 0;
-      transform: scale(0.5);
-      transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .task-card.completed .checkbox-btn svg {
       opacity: 1;
-      transform: scale(1);
     }
 
-    /* Task Text */
     .task-text {
       flex: 1;
       font-size: 16px;
@@ -264,18 +225,15 @@
       line-height: 1.4;
       color: var(--text-primary);
       word-break: break-word;
-      padding-right: 10px;
+      padding-right: 8px;
       pointer-events: none;
-      transition: color var(--theme-ease);
     }
 
     .task-card.completed .task-text {
       color: var(--text-secondary);
       text-decoration: line-through;
-      text-decoration-thickness: 1.5px;
     }
 
-    /* Top-Right Corner Cross (X) Badge on Card Border */
     .delete-badge {
       position: absolute;
       top: -8px;
@@ -293,11 +251,7 @@
       opacity: 0;
       transform: scale(0.5);
       pointer-events: none;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
-      transition:
-        opacity 0.18s ease,
-        transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
-        border-color var(--theme-ease);
+      transition: opacity 0.16s ease, transform 0.2s ease;
       z-index: 6;
     }
 
@@ -305,10 +259,6 @@
       opacity: 1;
       transform: scale(1);
       pointer-events: auto;
-    }
-
-    .delete-badge:active {
-      transform: scale(0.88);
     }
 
     .delete-badge svg {
@@ -319,7 +269,6 @@
       stroke-linecap: round;
     }
 
-    /* Empty State */
     .empty-state {
       display: none;
       flex-direction: column;
@@ -342,9 +291,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       color: var(--accent-green);
-      transition: background-color var(--theme-ease);
     }
 
     .empty-title {
@@ -352,35 +300,24 @@
       font-weight: 600;
       color: var(--text-primary);
       margin-bottom: 4px;
-      transition: color var(--theme-ease);
     }
 
     .empty-sub {
       font-size: 14px;
-      color: var(--text-secondary);
     }
 
-    /* Flush Bottom Input Dock — no excessive blank space below */
     .input-dock {
       flex-shrink: 0;
       display: flex;
       align-items: center;
       gap: 10px;
       padding-top: 10px;
-      padding-left: calc(env(safe-area-inset-left, 0px) + 16px);
-      padding-right: calc(env(safe-area-inset-right, 0px) + 16px);
-      padding-bottom: max(12px, calc(env(safe-area-inset-bottom, 0px) * 0.55 + 6px));
+      padding-left: 16px;
+      padding-right: 16px;
+      padding-bottom: 10px;
       background-color: var(--bg-primary);
       border-top: 1px solid var(--border-subtle);
       z-index: 10;
-      transition:
-        background-color var(--theme-ease),
-        border-color var(--theme-ease),
-        padding-bottom 0.15s ease;
-    }
-
-    .input-dock.keyboard-open {
-      padding-bottom: 10px;
     }
 
     .task-input {
@@ -394,10 +331,6 @@
       font-size: 16px;
       padding: 0 18px;
       outline: none;
-      transition:
-        background-color var(--theme-ease),
-        color var(--theme-ease),
-        border-color 0.2s ease;
     }
 
     .task-input::placeholder {
@@ -420,7 +353,6 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
     .add-btn:active {
@@ -435,7 +367,6 @@
       stroke-linecap: round;
     }
 
-    /* Fullscreen Particle Canvas Overlay for Thanos Snap */
     #dustCanvas {
       position: fixed;
       inset: 0;
@@ -448,7 +379,7 @@
 </head>
 <body>
   <div class="app-shell" id="appShell">
-    <header class="header" id="appHeader">
+    <header class="header">
       <h1 class="header-title">Checklist</h1>
       <div class="header-actions">
         <a
@@ -456,21 +387,14 @@
           href="https://github.com"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="GitHub Repository"
-          title="GitHub"
+          aria-label="GitHub"
         >
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
             <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
           </svg>
         </a>
-        <button
-          class="icon-btn"
-          id="themeToggle"
-          type="button"
-          aria-label="Toggle Dark Mode"
-          title="Toggle Theme"
-        >
-          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Dark Mode">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
         </button>
@@ -479,7 +403,6 @@
 
     <main class="task-scroll-area" id="taskScrollArea">
       <ul class="task-list" id="taskList"></ul>
-
       <div class="empty-state" id="emptyState">
         <div class="empty-icon">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -513,7 +436,6 @@
 
   <script>
     (function () {
-      /* ---------------- Generate 180x180 PNG Apple Touch Icon at Runtime ---------------- */
       (function generateAppleTouchIcon() {
         try {
           const canvas = document.createElement('canvas');
@@ -555,9 +477,8 @@
       })();
 
       const STORAGE_KEYS = {
-        TASKS: 'checklist_pwa_tasks_v4',
-        THEME: 'checklist_pwa_theme_v4',
-        DRAFT: 'checklist_pwa_draft_v4'
+        TASKS: 'checklist_pwa_tasks_v6',
+        THEME: 'checklist_pwa_theme_v6'
       };
 
       const DEFAULT_TASKS = [
@@ -583,20 +504,14 @@
       let isDark = loadTheme();
       let activeDeleteCardId = null;
 
-      /* Prevent iOS native long-press text selection / context menu outside the input */
       document.addEventListener('selectstart', (e) => {
-        if (e.target !== taskInput) {
-          e.preventDefault();
-        }
+        if (e.target !== taskInput) e.preventDefault();
       });
 
       document.addEventListener('contextmenu', (e) => {
-        if (e.target !== taskInput) {
-          e.preventDefault();
-        }
+        if (e.target !== taskInput) e.preventDefault();
       });
 
-      /* ---------------- Persistence ---------------- */
       function loadTasks() {
         try {
           const raw = localStorage.getItem(STORAGE_KEYS.TASKS);
@@ -628,7 +543,6 @@
         } catch (_) {}
       }
 
-      /* ---------------- Pure CSS Theme Transition ---------------- */
       function updateThemeIcon() {
         if (isDark) {
           themeIcon.innerHTML =
@@ -646,16 +560,8 @@
         }
       }
 
-      function applyTheme(animate) {
+      function applyTheme() {
         const nextBg = isDark ? '#000000' : '#FFFFFF';
-
-        if (animate) {
-          themeToggle.classList.add('theme-spin');
-          setTimeout(() => {
-            themeToggle.classList.remove('theme-spin');
-          }, 240);
-        }
-
         document.documentElement.classList.toggle('dark', isDark);
         document.documentElement.style.backgroundColor = nextBg;
         document.body.style.backgroundColor = nextBg;
@@ -666,17 +572,14 @@
       themeToggle.addEventListener('click', () => {
         isDark = !isDark;
         saveTheme();
-        applyTheme(true);
+        applyTheme();
       });
 
-      /* ---------------- iOS Keyboard & Full-Bleed Viewport Lock ---------------- */
       function syncViewportHeight() {
         if (window.visualViewport) {
           const vv = window.visualViewport;
           appShell.style.height = vv.height + 'px';
           appShell.style.transform = `translateY(${vv.offsetTop}px)`;
-          const keyboardActive = window.innerHeight - vv.height > 120;
-          taskForm.classList.toggle('keyboard-open', keyboardActive);
         } else {
           appShell.style.height = window.innerHeight + 'px';
         }
@@ -688,38 +591,10 @@
       }
       window.addEventListener('resize', syncViewportHeight);
 
-      taskInput.addEventListener('focus', () => {
-        setTimeout(() => {
-          syncViewportHeight();
-          window.scrollTo(0, 0);
-        }, 60);
-      });
-
-      taskInput.addEventListener('blur', () => {
-        setTimeout(() => {
-          syncViewportHeight();
-          window.scrollTo(0, 0);
-        }, 60);
-      });
-
-      try {
-        const savedDraft = localStorage.getItem(STORAGE_KEYS.DRAFT);
-        if (savedDraft) taskInput.value = savedDraft;
-      } catch (_) {}
-
-      taskInput.addEventListener('input', () => {
-        try {
-          localStorage.setItem(STORAGE_KEYS.DRAFT, taskInput.value);
-        } catch (_) {}
-      });
-
-      /* ---------------- Render & Interactions ---------------- */
       function closeAllDeleteBadges(exceptId = null) {
         activeDeleteCardId = exceptId;
         document.querySelectorAll('.task-card.show-delete').forEach((el) => {
-          if (el.dataset.id !== exceptId) {
-            el.classList.remove('show-delete');
-          }
+          if (el.dataset.id !== exceptId) el.classList.remove('show-delete');
         });
       }
 
@@ -733,27 +608,19 @@
 
       function renderTasks() {
         taskListEl.innerHTML = '';
-
-        if (tasks.length === 0) {
-          emptyStateEl.classList.add('visible');
-          return;
-        }
-        emptyStateEl.classList.remove('visible');
+        emptyStateEl.classList.toggle('visible', tasks.length === 0);
 
         tasks.forEach((task) => {
           const li = document.createElement('li');
           li.className = 'task-card' + (task.completed ? ' completed' : '');
           li.dataset.id = task.id;
-          if (activeDeleteCardId === task.id) {
-            li.classList.add('show-delete');
-          }
+          if (activeDeleteCardId === task.id) li.classList.add('show-delete');
 
           const checkboxBtn = document.createElement('button');
           checkboxBtn.type = 'button';
           checkboxBtn.className = 'checkbox-btn';
           checkboxBtn.setAttribute('aria-label', task.completed ? 'Mark incomplete' : 'Mark complete');
-          checkboxBtn.innerHTML =
-            '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+          checkboxBtn.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>';
 
           checkboxBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
           checkboxBtn.addEventListener('click', (e) => {
@@ -768,7 +635,6 @@
           textSpan.className = 'task-text';
           textSpan.textContent = task.text;
 
-          /* Top-right corner Cross (X) delete button */
           const deleteBtn = document.createElement('button');
           deleteBtn.type = 'button';
           deleteBtn.className = 'delete-badge';
@@ -808,9 +674,6 @@
               li.classList.remove('pressing');
               closeAllDeleteBadges(task.id);
               li.classList.add('show-delete');
-              if (navigator.vibrate) {
-                try { navigator.vibrate(14); } catch (_) {}
-              }
             }, 480);
           });
 
@@ -831,7 +694,6 @@
         });
       }
 
-      /* ---------------- Add Task ---------------- */
       taskForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const text = taskInput.value.trim();
@@ -844,17 +706,13 @@
           completed: false
         });
         saveTasks();
-
         taskInput.value = '';
-        try { localStorage.removeItem(STORAGE_KEYS.DRAFT); } catch (_) {}
-
         renderTasks();
         requestAnimationFrame(() => {
           taskScrollArea.scrollTo({ top: taskScrollArea.scrollHeight, behavior: 'smooth' });
         });
       });
 
-      /* ---------------- Thanos-Snap Dust Disintegration ---------------- */
       let particles = [];
       let animFrameId = null;
 
@@ -874,33 +732,20 @@
         const rect = cardEl.getBoundingClientRect();
         const cardBg = isDark ? '#1C1C1E' : '#F2F2F7';
         const textColor = isDark ? '#E5E5EA' : '#3A3A3C';
-        const accentColor = '#34C759';
 
-        const count = 240;
-        for (let i = 0; i < count; i++) {
+        for (let i = 0; i < 200; i++) {
           const rx = Math.random();
           const ry = Math.random();
-          const x = rect.left + rx * rect.width;
-          const y = rect.top + ry * rect.height;
-
-          let color = cardBg;
-          if (rx < 0.14 && ry > 0.25 && ry < 0.75 && Math.random() > 0.45) {
-            color = accentColor;
-          } else if (Math.random() > 0.58) {
-            color = textColor;
-          }
-
-          const delay = rx * 14;
           particles.push({
-            x,
-            y,
-            vx: 0.6 + Math.random() * 2.4 + rx * 1.4,
-            vy: -0.5 - Math.random() * 1.9,
-            size: 1.8 + Math.random() * 2.6,
+            x: rect.left + rx * rect.width,
+            y: rect.top + ry * rect.height,
+            vx: 0.6 + Math.random() * 2.2 + rx * 1.2,
+            vy: -0.5 - Math.random() * 1.8,
+            size: 1.8 + Math.random() * 2.4,
             alpha: 1,
-            decay: 0.016 + Math.random() * 0.016,
-            delay,
-            color
+            decay: 0.018 + Math.random() * 0.015,
+            delay: rx * 12,
+            color: Math.random() > 0.55 ? textColor : cardBg
           });
         }
 
@@ -911,11 +756,9 @@
           tasks = tasks.filter((t) => t.id !== taskId);
           saveTasks();
           renderTasks();
-        }, 180);
+        }, 160);
 
-        if (!animFrameId) {
-          runParticleLoop();
-        }
+        if (!animFrameId) runParticleLoop();
       }
 
       function runParticleLoop() {
@@ -933,8 +776,6 @@
 
           p.x += p.vx;
           p.y += p.vy;
-          p.vx *= 1.015;
-          p.vy -= 0.025;
           p.alpha -= p.decay;
 
           if (p.alpha <= 0) {
@@ -959,44 +800,7 @@
         }
       }
 
-      /* ---------------- Offline Service Worker ---------------- */
-      if ('serviceWorker' in navigator) {
-        const swCode = `
-          const CACHE_NAME = 'checklist-offline-v4';
-          self.addEventListener('install', (e) => {
-            self.skipWaiting();
-            e.waitUntil(
-              caches.open(CACHE_NAME).then((cache) => cache.addAll(['./']).catch(() => {}))
-            );
-          });
-          self.addEventListener('activate', (e) => {
-            e.waitUntil(self.clients.claim());
-          });
-          self.addEventListener('fetch', (e) => {
-            if (e.request.method !== 'GET') return;
-            e.respondWith(
-              caches.match(e.request).then((cached) => {
-                const fetched = fetch(e.request).then((res) => {
-                  if (res && res.status === 200) {
-                    const copy = res.clone();
-                    caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
-                  }
-                  return res;
-                }).catch(() => cached);
-                return cached || fetched;
-              })
-            );
-          });
-        `;
-        try {
-          const blob = new Blob([swCode], { type: 'application/javascript' });
-          const swUrl = URL.createObjectURL(blob);
-          navigator.serviceWorker.register(swUrl).catch(() => {});
-        } catch (_) {}
-      }
-
-      /* ---------------- Init ---------------- */
-      applyTheme(false);
+      applyTheme();
       syncViewportHeight();
       renderTasks();
     })();
