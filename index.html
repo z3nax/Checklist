@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Checklist</title>
+
+    <!-- Apple iOS Progressive Web App (PWA) Standalone Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Checklist">
+    <meta name="theme-color" content="#F2F2F7" id="meta-theme-color">
+
+    <!-- Inline SVG Apple Touch Icon & Favicon (Zero External Requests) -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231C1C1E'/%3E%3Crect x='46' y='46' width='88' height='88' rx='22' fill='%2334C759'/%3E%3Cpath d='M68 92l15 15 31-33' fill='none' stroke='%23FFFFFF' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2334C759'/%3E%3Cpath d='M18 33l9 9 19-20' fill='none' stroke='%23FFFFFF' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+    <!-- Inline Web App Manifest Data URI for Standalone Home Screen Launch -->
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Checklist%22%2C%22short_name%22%3A%22Checklist%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F2F2F7%22%2C%22theme_color%22%3A%22%23F2F2F7%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520192%2520192%27%253E%253Crect%2520width%3D%27192%27%2520height%3D%27192%27%2520rx%3D%2742%27%2520fill%3D%27%25231C1C1E%27%2F%253E%253Crect%2520x%3D%2748%27%2520y%3D%2748%27%2520width%3D%2796%27%2520height%3D%2796%27%2520rx%3D%2724%27%2520fill%3D%27%252334C759%27%2F%253E%253Cpath%2520d%3D%27M72%252098l16%252016%252034-36%27%2520fill%3D%27none%27%2520stroke%3D%27%2523FFFFFF%27%2520stroke-width%3D%2713%27%2520stroke-linecap%3D%27round%27%2520stroke-linejoin%3D%27round%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+
+    <style>
+        /* =========================================================
+           Design Tokens & Light / Dark Mode Variables
+           ========================================================= */
+        :root {
+            --outer-backdrop: radial-gradient(circle at 25% 20%, #e6ebf2 0%, #cbd5e1 100%);
+            --bg-screen: #F2F2F7;
+            --bg-card: #FFFFFF;
+            --bg-input: #E5E5EA;
+            --bg-footer: rgba(242, 242, 247, 0.92);
+            --text-primary: #1C1C1E;
+            --text-secondary: #8E8E93;
+            --border-card: #E5E5EA;
+            --border-checkbox: #C7C7CC;
+            --status-color: #000000;
+            --home-indicator: rgba(0, 0, 0, 0.82);
+            --icon-btn-bg: #FFFFFF;
+            --icon-btn-border: #E5E5EA;
+            --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --card-armed-shadow: 0 6px 18px rgba(255, 59, 48, 0.14);
+        }
+
+        body.dark-mode {
+            --outer-backdrop: radial-gradient(circle at 25% 20%, #1c1c1e 0%, #09090b 100%);
+            --bg-screen: #000000;
+            --bg-card: #1C1C1E;
+            --bg-input: #2C2C2E;
+            --bg-footer: rgba(0, 0, 0, 0.92);
+            --text-primary: #FFFFFF;
+            --text-secondary: #8E8E93;
+            --border-card: #2C2C2E;
+            --border-checkbox: #48484A;
+            --status-color: #FFFFFF;
+            --home-indicator: rgba(255, 255, 255, 0.85);
+            --icon-btn-bg: #1C1C1E;
+            --icon-btn-border: #2C2C2E;
+            --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+            --card-armed-shadow: 0 6px 20px rgba(255, 69, 58, 0.24);
+        }
+
+        /* =========================================================
+           Global Reset & Native Touch Ergonomics (100% Self-Contained)
+           ========================================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        input {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            overflow-x: hidden;
+            background: var(--outer-backdrop);
+            transition: background 0.25s ease;
+        }
+
+        /* =========================================================
+           iPhone 11 Frame (Desktop/Tablet) vs Full-Bleed (<=440px)
+           ========================================================= */
+        @media (min-width: 441px) {
+            body {
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 16px;
+            }
+            .iphone-shell {
+                width: 414px;
+                height: 896px;
+                max-height: 95vh;
+                border-radius: 44px;
+                box-shadow:
+                    0 0 0 11px #1c1c1e,
+                    0 0 0 14px #3a3a3c,
+                    0 28px 60px -12px rgba(0, 0, 0, 0.42);
+                position: relative;
+                overflow: hidden;
+            }
+        }
+
+        @media (max-width: 440px) {
+            body {
+                height: 100dvh;
+                overflow: hidden;
+                background: var(--bg-screen);
+            }
+            .iphone-shell {
+                width: 100vw;
+                height: 100dvh;
+                border-radius: 0;
+                position: relative;
+                overflow: hidden;
+            }
+            .hardware-notch {
+                display: none !important;
+            }
+        }
+
+        .iphone-shell {
+            background-color: var(--bg-screen);
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* =========================================================
+           iPhone 11 Hardware Notch & iOS Status Bar
+           ========================================================= */
+        .hardware-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 206px;
+            height: 28px;
+            background-color: #1c1c1e;
+            border-bottom-left-radius: 18px;
+            border-bottom-right-radius: 18px;
+            z-index: 40;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            pointer-events: none;
+        }
+        .notch-speaker {
+            width: 48px;
+            height: 6px;
+            background-color: #2c2c2e;
+            border-radius: 9999px;
+        }
+        .notch-camera {
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            background-color: #2c2c2e;
+            border: 1px solid #3a3a3c;
+        }
+
+        .status-bar {
+            width: 100%;
+            padding: calc(12px + env(safe-area-inset-top, 0px)) 24px 4px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--status-color);
+            z-index: 30;
+            flex-shrink: 0;
+            transition: color 0.25s ease;
+        }
+        .status-time {
+            letter-spacing: -0.02em;
+            width: 64px;
+        }
+        .status-icons {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .signal-icon {
+            width: 16px;
+            height: 12px;
+        }
+        .wifi-icon {
+            width: 16px;
+            height: 14px;
+        }
+        .battery-group {
+            display: flex;
+            align-items: center;
+        }
+        .battery-body {
+            width: 22px;
+            height: 11px;
+            border-radius: 3px;
+            border: 1px solid currentColor;
+            padding: 1.5px;
+            display: flex;
+            align-items: center;
+            opacity: 0.9;
+        }
+        .battery-fill {
+            width: 100%;
+            height: 100%;
+            background-color: currentColor;
+            border-radius: 1.5px;
+        }
+        .battery-cap {
+            width: 1.5px;
+            height: 4px;
+            background-color: currentColor;
+            border-top-right-radius: 2px;
+            border-bottom-right-radius: 2px;
+            margin-left: 1px;
+            opacity: 0.8;
+        }
+
+        /* =========================================================
+           Minimalist Header & Top-Right Circular Icon Buttons
+           ========================================================= */
+        .app-header {
+            padding: 16px 20px 8px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+            z-index: 20;
+        }
+        .app-title {
+            margin: 0;
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            line-height: 1;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 9999px;
+            background-color: var(--icon-btn-bg);
+            border: 1px solid var(--icon-btn-border);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            text-decoration: none;
+            transition: transform 0.15s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+        }
+        .header-icon-btn:hover {
+            transform: scale(1.06);
+        }
+        .header-icon-btn:active {
+            transform: scale(0.94);
+        }
+        .header-svg {
+            width: 18px;
+            height: 18px;
+        }
+        .sun-svg {
+            color: #FFD60A;
+        }
+        .hidden {
+            display: none !important;
+        }
+
+        /* =========================================================
+           Scrollable Task List & Empty State
+           ========================================================= */
+        .task-list {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 14px 20px 116px 20px;
+            position: relative;
+        }
+        .task-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        .task-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .task-list::-webkit-scrollbar-thumb {
+            background: rgba(142, 142, 147, 0.28);
+            border-radius: 9999px;
+        }
+
+        .empty-state {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0 32px 96px 32px;
+            text-align: center;
+        }
+        .empty-icon-wrap {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .empty-check-svg {
+            width: 28px;
+            height: 28px;
+            color: #34C759;
+        }
+        .empty-title {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 600;
+        }
+        .empty-sub {
+            margin: 4px 0 0 0;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* =========================================================
+           Task Slot, Card & Square Checkbox
+           ========================================================= */
+        .task-slot {
+            position: relative;
+            margin-bottom: 12px;
+            overflow: visible;
+            transition: max-height 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+                        margin-bottom 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+                        opacity 0.22s ease;
+        }
+        .task-slot.collapsing {
+            max-height: 0 !important;
+            margin-bottom: 0 !important;
+            opacity: 0 !important;
+            overflow: hidden !important;
+            pointer-events: none !important;
+        }
+
+        .task-card {
+            position: relative;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: var(--card-shadow);
+            overflow: visible;
+            cursor: pointer;
+            touch-action: pan-y;
+            transition: background-color 0.25s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .task-card.armed {
+            border-color: #FF3B30;
+            box-shadow: var(--card-armed-shadow);
+        }
+
+        /* Square Checkbox: 24px x 24px, border-radius: 6px */
+        .checkbox-box {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            border: 2px solid var(--border-checkbox);
+            background-color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            pointer-events: none;
+            transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .task-card.completed .checkbox-box {
+            background-color: #34C759;
+            border-color: #34C759;
+        }
+        .checkbox-box svg {
+            width: 14px;
+            height: 14px;
+            color: #FFFFFF;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: opacity 0.16s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .task-card.completed .checkbox-box svg {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .checkbox-box.pop {
+            animation: checkSpring 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes checkSpring {
+            0% { transform: scale(0.82); }
+            55% { transform: scale(1.16); }
+            100% { transform: scale(1); }
+        }
+
+        /* Task Label */
+        .task-text {
+            flex: 1;
+            font-size: 15.5px;
+            font-weight: 500;
+            line-height: 1.38;
+            color: var(--text-primary);
+            word-break: break-word;
+            padding-right: 4px;
+            pointer-events: none;
+            transition: color 0.2s ease;
+        }
+        .task-card.completed .task-text {
+            color: var(--text-secondary);
+            text-decoration: line-through;
+            font-weight: 400;
+        }
+
+        /* =========================================================
+           Top-Right Delete Badge (26px x 26px, NO Shake/Wiggle)
+           ========================================================= */
+        .delete-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 26px;
+            height: 26px;
+            border-radius: 9999px;
+            background-color: #FF3B30;
+            color: #FFFFFF;
+            border: 2px solid var(--bg-screen);
+            box-shadow: 0 4px 10px rgba(255, 59, 48, 0.38);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 25;
+            cursor: pointer;
+            animation: badgePopIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .delete-badge svg {
+            width: 13px;
+            height: 13px;
+            pointer-events: none;
+        }
+        .delete-badge:hover {
+            background-color: #e03126;
+        }
+        .delete-badge:active {
+            transform: scale(0.9);
+        }
+        @keyframes badgePopIn {
+            0% { opacity: 0; transform: scale(0.45); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* =========================================================
+           Bottom Fixed Input Bar & Home Indicator
+           ========================================================= */
+        .bottom-dock {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--bg-footer);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-top: 1px solid var(--border-card);
+            padding: 12px 16px calc(28px + env(safe-area-inset-bottom, 0px)) 16px;
+            z-index: 30;
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+        .add-form {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .task-input {
+            flex: 1;
+            background-color: var(--bg-input);
+            color: var(--text-primary);
+            border: 1px solid transparent;
+            border-radius: 9999px;
+            padding: 11px 18px;
+            font-size: 16px;
+            outline: none;
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.2s ease;
+        }
+        .task-input::placeholder {
+            color: var(--text-secondary);
+        }
+        .task-input:focus {
+            border-color: #007AFF;
+        }
+        .add-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 9999px;
+            background-color: #007AFF;
+            color: #FFFFFF;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 122, 255, 0.3);
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        .add-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+        .add-btn:hover {
+            background-color: #0066d6;
+        }
+        .add-btn:active {
+            transform: scale(0.92);
+        }
+
+        .home-indicator {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 134px;
+            height: 5px;
+            border-radius: 9999px;
+            background-color: var(--home-indicator);
+            pointer-events: none;
+            transition: background-color 0.25s ease;
+        }
+
+        /* =========================================================
+           Non-Blocking Dust Disintegration Canvas
+           ========================================================= */
+        .dust-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body>
+
+    <main id="iphone-shell" class="iphone-shell">
+
+        <!-- iPhone 11 Top Speaker Notch (Desktop/Tablet Bezel Preview) -->
+        <div class="hardware-notch" aria-hidden="true">
+            <div class="notch-speaker"></div>
+            <div class="notch-camera"></div>
+        </div>
+
+        <!-- iOS Status Bar with Live Clock & System Icons -->
+        <header class="status-bar">
+            <span id="status-time" class="status-time">9:41</span>
+            <div class="status-icons" aria-hidden="true">
+                <!-- Cellular Signal Bars -->
+                <svg class="signal-icon" viewBox="0 0 18 12" fill="currentColor">
+                    <rect x="0" y="8" width="3" height="4" rx="1"/>
+                    <rect x="4.5" y="6" width="3" height="6" rx="1"/>
+                    <rect x="9" y="3" width="3" height="9" rx="1"/>
+                    <rect x="13.5" y="0" width="3" height="12" rx="1"/>
+                </svg>
+                <!-- Wi-Fi Icon -->
+                <svg class="wifi-icon" viewBox="0 0 16 12" fill="currentColor">
+                    <path d="M8 9.6a1.4 1.4 0 100 2.8 1.4 1.4 0 000-2.8zm-3.6-2.1a5.2 5.2 0 017.2 0l1.1-1.2a6.8 6.8 0 00-9.4 0l1.1 1.2zm-2.5-2.6a8.8 8.8 0 0112.2 0l1.1-1.2a10.4 10.4 0 00-14.4 0l1.1 1.2z"/>
+                </svg>
+                <!-- Battery Icon -->
+                <div class="battery-group">
+                    <div class="battery-body">
+                        <div class="battery-fill"></div>
+                    </div>
+                    <div class="battery-cap"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Minimalist Header: Bold "Checklist" + 2 Top-Right Circular Icon Buttons -->
+        <section class="app-header">
+            <h1 class="app-title">Checklist</h1>
+            <div class="header-actions">
+                <!-- GitHub Octocat Link Button (36px x 36px) -->
+                <a
+                    href="https://github.com/z3nax"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub profile"
+                    title="github.com/z3nax"
+                    class="header-icon-btn"
+                >
+                    <svg class="header-svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                    </svg>
+                </a>
+
+                <!-- Dark Mode Toggle Button (36px x 36px) -->
+                <button
+                    type="button"
+                    id="theme-toggle-btn"
+                    aria-label="Toggle Dark Mode"
+                    title="Toggle Dark Mode"
+                    class="header-icon-btn"
+                >
+                    <!-- Moon Icon (Shown in Light Mode) -->
+                    <svg id="icon-moon" class="header-svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                    <!-- Sun Icon (Shown in Dark Mode) -->
+                    <svg id="icon-sun" class="header-svg sun-svg hidden" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Scrollable Checklist Container -->
+        <section id="task-list" class="task-list" aria-label="Checklist items"></section>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state hidden">
+            <div class="empty-icon-wrap">
+                <svg class="empty-check-svg" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <p class="empty-title">All clear</p>
+            <p class="empty-sub">Add a task below to get started.</p>
+        </div>
+
+        <!-- Fixed Bottom Input Bar -->
+        <footer class="bottom-dock">
+            <form id="add-task-form" class="add-form">
+                <input
+                    type="text"
+                    id="task-input"
+                    class="task-input"
+                    placeholder="Add a task..."
+                    autocomplete="off"
+                    maxlength="160"
+                >
+                <button type="submit" class="add-btn" aria-label="Add task">
+                    <svg fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m7-7H5"/>
+                    </svg>
+                </button>
+            </form>
+            <div class="home-indicator"></div>
+        </footer>
+
+        <!-- Non-Blocking Overlay Canvas for Thanos-Snap Dust Disintegration -->
+        <canvas id="dust-canvas" class="dust-canvas"></canvas>
+
+    </main>
+
+    <script>
+        (function () {
+            'use strict';
+
+            /* =========================================================
+               Constants & Default How-To Instructions
+               ========================================================= */
+            const TASKS_STORAGE_KEY = 'iphone11_checklist_tasks_v1';
+            const THEME_STORAGE_KEY = 'iphone11_checklist_theme_v1';
+            const DRAFT_STORAGE_KEY = 'iphone11_checklist_draft_v1';
+            const APP_SHELL_STORAGE_KEY = 'iphone11_checklist_app_shell_v1';
+            const OFFLINE_CACHE_NAME = 'iphone11-checklist-offline-v1';
+            const HOLD_DURATION_MS = 450;
+            const MOVE_TOLERANCE_PX = 10;
+
+            const DEFAULT_TASKS = [
+                {
+                    id: 'guide_1',
+                    text: 'Tap the square box on the left to mark a task complete with a green checkmark',
+                    completed: false,
+                    createdAt: Date.now() - 4000,
+                    updatedAt: Date.now() - 4000
+                },
+                {
+                    id: 'guide_2',
+                    text: 'Press and hold any task card for half a second to reveal the top-right delete icon',
+                    completed: false,
+                    createdAt: Date.now() - 3000,
+                    updatedAt: Date.now() - 3000
+                },
+                {
+                    id: 'guide_3',
+                    text: 'Tap the red delete badge to disintegrate the item into dust',
+                    completed: false,
+                    createdAt: Date.now() - 2000,
+                    updatedAt: Date.now() - 2000
+                },
+                {
+                    id: 'guide_4',
+                    text: 'Type below to add your own tasks, or toggle Dark Mode at the top right',
+                    completed: false,
+                    createdAt: Date.now() - 1000,
+                    updatedAt: Date.now() - 1000
+                }
+            ];
+
+            /* =========================================================
+               Safe Storage Helper (Handles Private Browsing / Sandboxes)
+               ========================================================= */
+            const memoryFallback = {};
+            function readStorage(key) {
+                try {
+                    const val = window.localStorage.getItem(key);
+                    return val !== null ? val : (memoryFallback[key] ?? null);
+                } catch (_) {
+                    return memoryFallback[key] ?? null;
+                }
+            }
+            function writeStorage(key, value) {
+                memoryFallback[key] = value;
+                try {
+                    window.localStorage.setItem(key, value);
+                } catch (_) {
+                    // Ignore quota or sandboxed storage errors
+                }
+            }
+            function removeStorage(key) {
+                delete memoryFallback[key];
+                try {
+                    window.localStorage.removeItem(key);
+                } catch (_) {
+                    // Ignore storage errors
+                }
+            }
+
+            /* =========================================================
+               Complete Offline App Shell Caching & Service Worker
+               ========================================================= */
+            let isOnline = typeof navigator !== 'undefined' && typeof navigator.onLine === 'boolean'
+                ? navigator.onLine
+                : true;
+
+            function persistAppShellSnapshot() {
+                try {
+                    const htmlSnapshot = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                    writeStorage(APP_SHELL_STORAGE_KEY, htmlSnapshot);
+                } catch (_) {
+                    // Ignore snapshot errors in constrained environments
+                }
+            }
+
+            function registerOfflineCapabilities() {
+                persistAppShellSnapshot();
+
+                try {
+                    const isHttpOrigin = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+
+                    // Store current document in Cache Storage for instant offline reloads
+                    if ('caches' in window && isHttpOrigin) {
+                        const htmlSnapshot = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                        window.caches.open(OFFLINE_CACHE_NAME).then((cache) => {
+                            const headers = { 'Content-Type': 'text/html; charset=utf-8' };
+                            cache.put(window.location.href, new Response(htmlSnapshot, { headers })).catch(() => {});
+                            if (window.location.pathname) {
+                                cache.put(window.location.pathname, new Response(htmlSnapshot, { headers })).catch(() => {});
+                            }
+                        }).catch(() => {});
+                    }
+
+                    // Register inline Service Worker with cache-first network fallback
+                    if ('serviceWorker' in navigator && isHttpOrigin) {
+                        const swCode = `
+                            const CACHE_NAME = '${OFFLINE_CACHE_NAME}';
+                            self.addEventListener('install', (event) => {
+                                self.skipWaiting();
+                            });
+                            self.addEventListener('activate', (event) => {
+                                event.waitUntil(
+                                    caches.keys().then((keys) =>
+                                        Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+                                    ).then(() => self.clients.claim())
+                                );
+                            });
+                            self.addEventListener('fetch', (event) => {
+                                if (event.request.method !== 'GET') return;
+                                event.respondWith(
+                                    caches.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
+                                        if (cachedResponse) {
+                                            if (navigator.onLine) {
+                                                fetch(event.request).then((networkResponse) => {
+                                                    if (networkResponse && networkResponse.ok) {
+                                                        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, networkResponse)).catch(() => {});
+                                                    }
+                                                }).catch(() => {});
+                                            }
+                                            return cachedResponse;
+                                        }
+                                        return fetch(event.request).then((networkResponse) => {
+                                            if (networkResponse && networkResponse.ok) {
+                                                const clone = networkResponse.clone();
+                                                caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+                                            }
+                                            return networkResponse;
+                                        }).catch(() => {
+                                            if (event.request.mode === 'navigate') {
+                                                return caches.match(self.registration.scope, { ignoreSearch: true });
+                                            }
+                                            return new Response('', { status: 503, statusText: 'Offline' });
+                                        });
+                                    })
+                                );
+                            });
+                        `;
+                        const blob = new Blob([swCode], { type: 'application/javascript' });
+                        const swUrl = URL.createObjectURL(blob);
+                        navigator.serviceWorker.register(swUrl).catch(() => {});
+                    }
+                } catch (_) {
+                    // Gracefully degrade to localStorage-only mode when offline/sandboxed
+                }
+            }
+
+            window.addEventListener('online', () => {
+                isOnline = true;
+                registerOfflineCapabilities();
+            });
+            window.addEventListener('offline', () => {
+                isOnline = false;
+                persistAppShellSnapshot();
+            });
+
+            /* =========================================================
+               Application State
+               ========================================================= */
+            let tasks = loadInitialTasks();
+            let isDarkMode = readStorage(THEME_STORAGE_KEY) === 'dark';
+            let armedTaskId = null;
+            const disintegratingIds = new Set();
+
+            /* =========================================================
+               DOM References
+               ========================================================= */
+            const iphoneShellEl = document.getElementById('iphone-shell');
+            const taskListEl = document.getElementById('task-list');
+            const emptyStateEl = document.getElementById('empty-state');
+            const addTaskForm = document.getElementById('add-task-form');
+            const taskInput = document.getElementById('task-input');
+            const themeToggleBtn = document.getElementById('theme-toggle-btn');
+            const iconMoon = document.getElementById('icon-moon');
+            const iconSun = document.getElementById('icon-sun');
+            const statusTimeEl = document.getElementById('status-time');
+            const metaThemeColor = document.getElementById('meta-theme-color');
+            const dustCanvas = document.getElementById('dust-canvas');
+            const ctx = dustCanvas.getContext('2d');
+
+            /* =========================================================
+               Initialization & Local Cache Persistence
+               ========================================================= */
+            function loadInitialTasks() {
+                const raw = readStorage(TASKS_STORAGE_KEY);
+                if (raw === null) {
+                    const seeded = DEFAULT_TASKS.map(item => ({ ...item }));
+                    writeStorage(TASKS_STORAGE_KEY, JSON.stringify(seeded));
+                    return seeded;
+                }
+                try {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        return parsed
+                            .filter(item => item && typeof item.id === 'string' && typeof item.text === 'string')
+                            .map(item => ({
+                                id: item.id,
+                                text: item.text,
+                                completed: Boolean(item.completed),
+                                createdAt: typeof item.createdAt === 'number' ? item.createdAt : Date.now(),
+                                updatedAt: typeof item.updatedAt === 'number' ? item.updatedAt : Date.now()
+                            }));
+                    }
+                } catch (_) {
+                    // Fallback to defaults if corrupted
+                }
+                return DEFAULT_TASKS.map(item => ({ ...item }));
+            }
+
+            function saveTasks() {
+                writeStorage(TASKS_STORAGE_KEY, JSON.stringify(tasks));
+            }
+
+            function restoreDraftInput() {
+                const savedDraft = readStorage(DRAFT_STORAGE_KEY);
+                if (typeof savedDraft === 'string' && savedDraft.length > 0) {
+                    taskInput.value = savedDraft;
+                }
+            }
+
+            function escapeHTML(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
+            /* =========================================================
+               Live iOS Status Bar Clock
+               ========================================================= */
+            function updateClock() {
+                const now = new Date();
+                let hours = now.getHours();
+                const minutes = String(now.getMinutes()).padStart(2, '0');
+                hours = hours % 12 || 12;
+                statusTimeEl.textContent = `${hours}:${minutes}`;
+            }
+
+            /* =========================================================
+               Light / Dark Mode Management
+               ========================================================= */
+            function applyTheme(dark) {
+                isDarkMode = Boolean(dark);
+                if (isDarkMode) {
+                    document.body.classList.add('dark-mode');
+                    iconMoon.classList.add('hidden');
+                    iconSun.classList.remove('hidden');
+                    if (metaThemeColor) metaThemeColor.setAttribute('content', '#000000');
+                } else {
+                    document.body.classList.remove('dark-mode');
+                    iconSun.classList.add('hidden');
+                    iconMoon.classList.remove('hidden');
+                    if (metaThemeColor) metaThemeColor.setAttribute('content', '#F2F2F7');
+                }
+                writeStorage(THEME_STORAGE_KEY, isDarkMode ? 'dark' : 'light');
+            }
+
+            themeToggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                dismissArmedBadge();
+                applyTheme(!isDarkMode);
+            });
+
+            /* =========================================================
+               Render Checklist Items
+               ========================================================= */
+            function renderTasks(popTaskId = null) {
+                if (tasks.length === 0) {
+                    taskListEl.classList.add('hidden');
+                    emptyStateEl.classList.remove('hidden');
+                    taskListEl.innerHTML = '';
+                    return;
+                }
+
+                emptyStateEl.classList.add('hidden');
+                taskListEl.classList.remove('hidden');
+
+                const fragment = document.createDocumentFragment();
+
+                tasks.forEach((task) => {
+                    const isArmed = armedTaskId === task.id;
+                    const slot = document.createElement('div');
+                    slot.className = 'task-slot';
+                    slot.dataset.id = task.id;
+
+                    const card = document.createElement('div');
+                    card.className = 'task-card' +
+                        (task.completed ? ' completed' : '') +
+                        (isArmed ? ' armed' : '');
+                    card.dataset.id = task.id;
+                    card.setAttribute('role', 'checkbox');
+                    card.setAttribute('aria-checked', String(task.completed));
+                    card.tabIndex = 0;
+
+                    const box = document.createElement('div');
+                    box.className = 'checkbox-box' + (popTaskId === task.id ? ' pop' : '');
+                    box.innerHTML = `
+                        <svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    `;
+
+                    const label = document.createElement('span');
+                    label.className = 'task-text';
+                    label.innerHTML = escapeHTML(task.text);
+
+                    card.appendChild(box);
+                    card.appendChild(label);
+
+                    if (isArmed) {
+                        const badge = document.createElement('button');
+                        badge.type = 'button';
+                        badge.className = 'delete-badge';
+                        badge.dataset.deleteId = task.id;
+                        badge.setAttribute('aria-label', 'Delete task');
+                        badge.innerHTML = `
+                            <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z"/>
+                            </svg>
+                        `;
+                        card.appendChild(badge);
+                    }
+
+                    slot.appendChild(card);
+                    fragment.appendChild(slot);
+                });
+
+                taskListEl.innerHTML = '';
+                taskListEl.appendChild(fragment);
+            }
+
+            /* =========================================================
+               Unified Delegated Pointer Gestures (Tap & 450ms Hold)
+               ========================================================= */
+            let activeGesture = null;
+            let suppressNextClick = false;
+
+            function clearHoldTimer() {
+                if (activeGesture && activeGesture.timerId) {
+                    clearTimeout(activeGesture.timerId);
+                    activeGesture.timerId = null;
+                }
+            }
+
+            function armTaskBadge(taskId) {
+                if (disintegratingIds.has(taskId)) return;
+                armedTaskId = taskId;
+                if (navigator.vibrate) {
+                    try { navigator.vibrate(14); } catch (_) {}
+                }
+                renderTasks();
+            }
+
+            function dismissArmedBadge() {
+                if (armedTaskId !== null) {
+                    armedTaskId = null;
+                    renderTasks();
+                }
+            }
+
+            function toggleTaskCompletion(taskId) {
+                if (disintegratingIds.has(taskId)) return;
+                const target = tasks.find(t => t.id === taskId);
+                if (!target) return;
+                target.completed = !target.completed;
+                target.updatedAt = Date.now();
+                saveTasks();
+                renderTasks(taskId);
+            }
+
+            // Prevent native context menu on long press
+            taskListEl.addEventListener('contextmenu', (e) => {
+                if (e.target.closest('.task-card')) {
+                    e.preventDefault();
+                }
+            });
+
+            // Pointer Down on Task List
+            taskListEl.addEventListener('pointerdown', (e) => {
+                if (e.button !== undefined && e.button !== 0) return;
+
+                // If user tapped directly on the top-right delete badge, trigger disintegration
+                const deleteBadge = e.target.closest('.delete-badge');
+                if (deleteBadge) {
+                    e.stopPropagation();
+                    const delId = deleteBadge.dataset.deleteId;
+                    if (delId) {
+                        triggerThanosDustDelete(delId);
+                    }
+                    return;
+                }
+
+                const card = e.target.closest('.task-card');
+                if (!card) {
+                    dismissArmedBadge();
+                    return;
+                }
+
+                const taskId = card.dataset.id;
+                if (!taskId || disintegratingIds.has(taskId)) return;
+
+                // If another card is currently armed, dismiss it first
+                if (armedTaskId !== null && armedTaskId !== taskId) {
+                    armedTaskId = null;
+                    renderTasks();
+                }
+
+                clearHoldTimer();
+                activeGesture = {
+                    pointerId: e.pointerId,
+                    taskId: taskId,
+                    startX: e.clientX,
+                    startY: e.clientY,
+                    moved: false,
+                    triggeredHold: false,
+                    timerId: setTimeout(() => {
+                        if (activeGesture && !activeGesture.moved) {
+                            activeGesture.triggeredHold = true;
+                            suppressNextClick = true;
+                            armTaskBadge(taskId);
+                        }
+                    }, HOLD_DURATION_MS)
+                };
+            });
+
+            // Pointer Move (Cancel hold if user scrolls > 10px)
+            window.addEventListener('pointermove', (e) => {
+                if (!activeGesture || e.pointerId !== activeGesture.pointerId) return;
+                const dx = Math.abs(e.clientX - activeGesture.startX);
+                const dy = Math.abs(e.clientY - activeGesture.startY);
+                if (dx > MOVE_TOLERANCE_PX || dy > MOVE_TOLERANCE_PX) {
+                    activeGesture.moved = true;
+                    clearHoldTimer();
+                }
+            }, { passive: true });
+
+            // Pointer Up (Quick tap toggles checkbox unless hold triggered)
+            window.addEventListener('pointerup', (e) => {
+                if (!activeGesture || e.pointerId !== activeGesture.pointerId) return;
+                const gesture = activeGesture;
+                clearHoldTimer();
+                activeGesture = null;
+
+                if (gesture.moved || gesture.triggeredHold) {
+                    return;
+                }
+
+                suppressNextClick = true;
+                if (armedTaskId === gesture.taskId) {
+                    dismissArmedBadge();
+                } else {
+                    toggleTaskCompletion(gesture.taskId);
+                }
+            });
+
+            // Pointer Cancel (Browser scroll takeover)
+            window.addEventListener('pointercancel', (e) => {
+                if (!activeGesture || e.pointerId !== activeGesture.pointerId) return;
+                clearHoldTimer();
+                activeGesture = null;
+            });
+
+            // Keyboard Accessibility (Enter / Space toggles, Delete removes)
+            taskListEl.addEventListener('keydown', (e) => {
+                const card = e.target.closest('.task-card');
+                if (!card) return;
+                const taskId = card.dataset.id;
+                if (e.key === ' ' || e.key === 'Enter') {
+                    e.preventDefault();
+                    toggleTaskCompletion(taskId);
+                } else if (e.key === 'Delete' || e.key === 'Backspace') {
+                    e.preventDefault();
+                    triggerThanosDustDelete(taskId);
+                }
+            });
+
+            // Fallback click suppression so touch/pointer doesn't double fire
+            taskListEl.addEventListener('click', (e) => {
+                if (suppressNextClick) {
+                    suppressNextClick = false;
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+            });
+
+            // Tap anywhere outside armed card to dismiss delete badge
+            document.addEventListener('pointerdown', (e) => {
+                if (armedTaskId === null) return;
+                if (!e.target.closest('.task-card') && !e.target.closest('.delete-badge')) {
+                    dismissArmedBadge();
+                }
+            });
+
+            /* =========================================================
+               Draft Input Persistence & Add New Task Submission
+               ========================================================= */
+            taskInput.addEventListener('input', () => {
+                const currentVal = taskInput.value;
+                if (currentVal.length > 0) {
+                    writeStorage(DRAFT_STORAGE_KEY, currentVal);
+                } else {
+                    removeStorage(DRAFT_STORAGE_KEY);
+                }
+            });
+
+            addTaskForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const text = taskInput.value.trim();
+                if (!text) return;
+
+                dismissArmedBadge();
+
+                const now = Date.now();
+                const newTask = {
+                    id: 'task_' + now + '_' + Math.random().toString(36).slice(2, 6),
+                    text: text,
+                    completed: false,
+                    createdAt: now,
+                    updatedAt: now
+                };
+
+                tasks.push(newTask);
+                saveTasks();
+                taskInput.value = '';
+                removeStorage(DRAFT_STORAGE_KEY);
+                renderTasks(newTask.id);
+
+                requestAnimationFrame(() => {
+                    taskListEl.scrollTo({
+                        top: taskListEl.scrollHeight,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            /* =========================================================
+               Natural Theme-Matched Thanos-Snap Dust Disintegration
+               ========================================================= */
+            const dustParticles = [];
+            let dustAnimationId = null;
+
+            function resizeDustCanvas() {
+                const rect = iphoneShellEl.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                dustCanvas.width = Math.round(rect.width * dpr);
+                dustCanvas.height = Math.round(rect.height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            window.addEventListener('resize', resizeDustCanvas);
+            resizeDustCanvas();
+
+            function getNaturalDustPalette(isCompleted) {
+                const basePalette = isDarkMode
+                    ? ['#3A3A3C', '#636366', '#8E8E93', '#AEAEB2', '#D1D1D6', '#48484A']
+                    : ['#FFFFFF', '#E5E5EA', '#D1D1D6', '#AEAEB2', '#8E8E93', '#636366'];
+
+                if (isCompleted) {
+                    return [...basePalette, '#34C759', '#30D158'];
+                }
+                return basePalette;
+            }
+
+            function spawnDustForCard(cardRect, isCompleted) {
+                resizeDustCanvas();
+                const shellRect = iphoneShellEl.getBoundingClientRect();
+                const localLeft = cardRect.left - shellRect.left;
+                const localTop = cardRect.top - shellRect.top;
+                const width = cardRect.width;
+                const height = cardRect.height;
+
+                const palette = getNaturalDustPalette(isCompleted);
+                const particleCount = 265;
+
+                for (let i = 0; i < particleCount; i++) {
+                    const normX = Math.random();
+                    const px = localLeft + normX * width;
+                    const py = localTop + Math.random() * height;
+
+                    const isCheckboxZone = normX < 0.14;
+                    const color = (isCompleted && isCheckboxZone && Math.random() < 0.55)
+                        ? '#34C759'
+                        : palette[Math.floor(Math.random() * palette.length)];
+
+                    dustParticles.push({
+                        x: px,
+                        y: py,
+                        vx: 0.45 + Math.random() * 1.45,
+                        vy: -0.35 - Math.random() * 1.25,
+                        size: 1.4 + Math.random() * 2.5,
+                        alpha: 0.92,
+                        decay: 0.012 + Math.random() * 0.014,
+                        delay: Math.floor(normX * 16),
+                        wobblePhase: Math.random() * Math.PI * 2,
+                        wobbleSpeed: 0.08 + Math.random() * 0.1,
+                        color: color
+                    });
+                }
+
+                if (!dustAnimationId) {
+                    dustAnimationId = requestAnimationFrame(stepDustParticles);
+                }
+            }
+
+            function stepDustParticles() {
+                const shellRect = iphoneShellEl.getBoundingClientRect();
+                ctx.clearRect(0, 0, shellRect.width, shellRect.height);
+
+                for (let i = dustParticles.length - 1; i >= 0; i--) {
+                    const p = dustParticles[i];
+
+                    if (p.delay > 0) {
+                        p.delay -= 1;
+                        continue;
+                    }
+
+                    p.wobblePhase += p.wobbleSpeed;
+                    p.x += p.vx + Math.cos(p.wobblePhase) * 0.35;
+                    p.y += p.vy + Math.sin(p.wobblePhase) * 0.25;
+                    p.vx *= 1.012;
+                    p.vy -= 0.015;
+                    p.alpha -= p.decay;
+                    p.size *= 0.992;
+
+                    if (p.alpha <= 0.02 || p.size <= 0.25) {
+                        dustParticles.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.globalAlpha = Math.max(0, p.alpha);
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.globalAlpha = 1;
+
+                if (dustParticles.length > 0) {
+                    dustAnimationId = requestAnimationFrame(stepDustParticles);
+                } else {
+                    dustAnimationId = null;
+                    ctx.clearRect(0, 0, shellRect.width, shellRect.height);
+                }
+            }
+
+            function triggerThanosDustDelete(taskId) {
+                if (disintegratingIds.has(taskId)) return;
+                const targetTask = tasks.find(t => t.id === taskId);
+                if (!targetTask) return;
+
+                disintegratingIds.add(taskId);
+                armedTaskId = null;
+
+                const slotEl = taskListEl.querySelector(`.task-slot[data-id="${CSS.escape(taskId)}"]`);
+                const cardEl = slotEl ? slotEl.querySelector('.task-card') : null;
+
+                if (!slotEl || !cardEl) {
+                    tasks = tasks.filter(t => t.id !== taskId);
+                    disintegratingIds.delete(taskId);
+                    saveTasks();
+                    renderTasks();
+                    return;
+                }
+
+                // Remove delete badge immediately and emit dust particles
+                const badgeEl = cardEl.querySelector('.delete-badge');
+                if (badgeEl) badgeEl.remove();
+                cardEl.classList.remove('armed');
+
+                const cardRect = cardEl.getBoundingClientRect();
+                spawnDustForCard(cardRect, targetTask.completed);
+
+                // Sweep left-to-right mask across the card over 480ms
+                const sweepDuration = 480;
+                const startTime = performance.now();
+
+                function sweepMask(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / sweepDuration, 1);
+                    const pct = (progress * 125).toFixed(1);
+                    const feather = Math.max(0, progress * 125 - 22).toFixed(1);
+
+                    const gradient = `linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) ${feather}%, rgba(0,0,0,1) ${pct}%, rgba(0,0,0,1) 100%)`;
+                    cardEl.style.webkitMaskImage = gradient;
+                    cardEl.style.maskImage = gradient;
+                    cardEl.style.opacity = String(Math.max(0, 1 - progress * 0.92));
+
+                    if (progress < 1) {
+                        requestAnimationFrame(sweepMask);
+                    } else {
+                        // Smoothly collapse slot height once card has disintegrated
+                        const currentHeight = slotEl.offsetHeight;
+                        slotEl.style.maxHeight = currentHeight + 'px';
+                        void slotEl.offsetHeight; // Force reflow
+                        slotEl.classList.add('collapsing');
+
+                        setTimeout(() => {
+                            tasks = tasks.filter(t => t.id !== taskId);
+                            disintegratingIds.delete(taskId);
+                            saveTasks();
+                            renderTasks();
+                        }, 280);
+                    }
+                }
+
+                requestAnimationFrame(sweepMask);
+            }
+
+            /* =========================================================
+               Cross-Tab LocalStorage Synchronization
+               ========================================================= */
+            window.addEventListener('storage', (e) => {
+                if (!e.key) return;
+                if (e.key === TASKS_STORAGE_KEY) {
+                    tasks = loadInitialTasks();
+                    if (armedTaskId && !tasks.some(t => t.id === armedTaskId)) {
+                        armedTaskId = null;
+                    }
+                    renderTasks();
+                } else if (e.key === THEME_STORAGE_KEY) {
+                    applyTheme(e.newValue === 'dark');
+                } else if (e.key === DRAFT_STORAGE_KEY) {
+                    const updatedDraft = e.newValue || '';
+                    if (taskInput.value !== updatedDraft) {
+                        taskInput.value = updatedDraft;
+                    }
+                }
+            });
+
+            /* =========================================================
+               Boot Application
+               ========================================================= */
+            updateClock();
+            setInterval(updateClock, 15000);
+            applyTheme(isDarkMode);
+            restoreDraftInput();
+            renderTasks();
+            registerOfflineCapabilities();
+        })();
+    </script>
+</body>
+</html>
