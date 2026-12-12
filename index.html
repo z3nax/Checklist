@@ -59,7 +59,8 @@
     }
 
     input.task-input,
-    input.cat-name-input {
+    input.cat-name-input,
+    input.cat-emoji-input {
       -webkit-user-select: text;
       user-select: text;
       -webkit-touch-callout: default;
@@ -210,11 +211,13 @@
       transition: transform 0.15s ease;
     }
 
-    .task-card.pressing {
+    .task-card.pressing,
+    .folder-card.pressing {
       transform: scale(0.985);
     }
 
-    .task-card.vanishing {
+    .task-card.vanishing,
+    .folder-card.vanishing {
       visibility: hidden;
       pointer-events: none;
     }
@@ -294,7 +297,8 @@
       z-index: 6;
     }
 
-    .task-card.show-delete .delete-badge {
+    .task-card.show-delete .delete-badge,
+    .folder-card.show-delete .delete-badge {
       opacity: 1;
       transform: scale(1);
       pointer-events: auto;
@@ -330,6 +334,7 @@
       border-radius: 18px;
       background-color: var(--bg-card);
       cursor: pointer;
+      overflow: visible;
       transition: transform 0.14s ease;
     }
 
@@ -341,18 +346,21 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .folder-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 20px;
       background-color: var(--bg-primary);
       border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
     .folder-count {
@@ -478,10 +486,6 @@
       gap: 10px;
     }
 
-    .input-row.hidden {
-      display: none;
-    }
-
     .task-input {
       flex: 1;
       height: 46px;
@@ -530,11 +534,11 @@
       stroke-linecap: round;
     }
 
-    /* Category Picker & New Category Modal Sheet */
+    /* Modal Sheet */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.48);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -553,7 +557,7 @@
       border-radius: 22px;
       padding: 18px;
       border: 1px solid var(--border-subtle);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
     }
 
     .modal-title {
@@ -597,10 +601,35 @@
       transform: scale(0.98);
     }
 
+    .cat-editor-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cat-emoji-input {
+      width: 56px;
+      height: 46px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 24px;
+      text-align: center;
+      outline: none;
+      flex-shrink: 0;
+    }
+
+    .cat-emoji-input:focus {
+      border-color: var(--accent-blue);
+    }
+
     .cat-name-input {
-      width: 100%;
-      height: 44px;
-      border-radius: 12px;
+      flex: 1;
+      height: 46px;
+      border-radius: 13px;
       border: 1.5px solid var(--border-subtle);
       background-color: var(--bg-card);
       color: var(--text-primary);
@@ -608,7 +637,6 @@
       font-size: 16px;
       padding: 0 14px;
       outline: none;
-      margin-bottom: 12px;
     }
 
     .cat-name-input:focus {
@@ -725,7 +753,7 @@
     </div>
   </div>
 
-  <!-- Category Picker Modal (triggered by Press & Hold on + button) -->
+  <!-- Category Picker Modal (triggered by Press & Hold on + button or adding from Categories grid) -->
   <div class="modal-backdrop" id="pickerModal">
     <div class="modal-sheet">
       <div class="modal-title">Add to Category</div>
@@ -737,15 +765,30 @@
     </div>
   </div>
 
-  <!-- New Category Modal -->
-  <div class="modal-backdrop" id="newCatModal">
+  <!-- Create / Edit Category Modal (Keyboard Emoji Input) -->
+  <div class="modal-backdrop" id="catEditorModal">
     <div class="modal-sheet">
-      <div class="modal-title">New Category</div>
-      <div class="modal-sub">Create a custom folder (e.g. Pharmacy, Gym)</div>
-      <input type="text" class="cat-name-input" id="newCatInput" placeholder="Category name..." maxlength="28" />
+      <div class="modal-title" id="catEditorTitle">New Category</div>
+      <div class="modal-sub" id="catEditorSub">Tap the emoji box to open your keyboard's emoji picker</div>
+      <div class="cat-editor-row">
+        <input
+          type="text"
+          class="cat-emoji-input"
+          id="catEmojiInput"
+          aria-label="Category emoji"
+          placeholder="📁"
+        />
+        <input
+          type="text"
+          class="cat-name-input"
+          id="catNameInput"
+          placeholder="Category name..."
+          maxlength="28"
+        />
+      </div>
       <div class="modal-actions">
-        <button type="button" class="modal-btn cancel" id="newCatCancelBtn">Cancel</button>
-        <button type="button" class="modal-btn primary" id="newCatCreateBtn">Create</button>
+        <button type="button" class="modal-btn cancel" id="catEditorCancelBtn">Cancel</button>
+        <button type="button" class="modal-btn primary" id="catEditorSaveBtn">Create</button>
       </div>
     </div>
   </div>
@@ -795,9 +838,9 @@
       })();
 
       const STORAGE_KEYS = {
-        TASKS: 'checklist_pwa_tasks_v7',
-        CATEGORIES: 'checklist_pwa_categories_v7',
-        THEME: 'checklist_pwa_theme_v7'
+        TASKS: 'checklist_pwa_tasks_v12',
+        CATEGORIES: 'checklist_pwa_categories_v12',
+        THEME: 'checklist_pwa_theme_v12'
       };
 
       const DEFAULT_CATEGORIES = [
@@ -808,7 +851,7 @@
 
       const DEFAULT_TASKS = [
         { id: 't1', text: 'Tap + to add to Main Page, or press & hold + to pick a category', completed: false, categoryId: null },
-        { id: 't2', text: 'Press and hold any task card for 0.5s to reveal the × remove button', completed: false, categoryId: null },
+        { id: 't2', text: 'Press and hold any card or folder for 0.5s to reveal the × remove button', completed: false, categoryId: null },
         { id: 't3', text: 'Bread', completed: false, categoryId: 'cat_groceries' },
         { id: 't4', text: 'Jam', completed: false, categoryId: 'cat_groceries' },
         { id: 't5', text: 'Butter', completed: false, categoryId: 'cat_groceries' },
@@ -839,10 +882,13 @@
       const pickerList = document.getElementById('pickerList');
       const pickerCancelBtn = document.getElementById('pickerCancelBtn');
 
-      const newCatModal = document.getElementById('newCatModal');
-      const newCatInput = document.getElementById('newCatInput');
-      const newCatCancelBtn = document.getElementById('newCatCancelBtn');
-      const newCatCreateBtn = document.getElementById('newCatCreateBtn');
+      const catEditorModal = document.getElementById('catEditorModal');
+      const catEditorTitle = document.getElementById('catEditorTitle');
+      const catEditorSub = document.getElementById('catEditorSub');
+      const catEmojiInput = document.getElementById('catEmojiInput');
+      const catNameInput = document.getElementById('catNameInput');
+      const catEditorCancelBtn = document.getElementById('catEditorCancelBtn');
+      const catEditorSaveBtn = document.getElementById('catEditorSaveBtn');
 
       const dustCanvas = document.getElementById('dustCanvas');
       const ctx = dustCanvas.getContext('2d');
@@ -850,17 +896,22 @@
       let categories = loadCategories();
       let tasks = loadTasks();
       let isDark = loadTheme();
-      let activeTab = 'main'; // 'main' | 'categories'
-      let selectedCategoryId = null; // null when viewing folder grid; category id when inside a folder
-      let activeDeleteCardId = null;
+      let activeTab = 'main';
+      let selectedCategoryId = null;
+      let activeDeleteId = null;
       let suppressNextAddClick = false;
+      let editingCategoryId = null;
 
       document.addEventListener('selectstart', (e) => {
-        if (e.target !== taskInput && e.target !== newCatInput) e.preventDefault();
+        if (e.target !== taskInput && e.target !== catNameInput && e.target !== catEmojiInput) {
+          e.preventDefault();
+        }
       });
 
       document.addEventListener('contextmenu', (e) => {
-        if (e.target !== taskInput && e.target !== newCatInput) e.preventDefault();
+        if (e.target !== taskInput && e.target !== catNameInput && e.target !== catEmojiInput) {
+          e.preventDefault();
+        }
       });
 
       function loadCategories() {
@@ -868,7 +919,7 @@
           const raw = localStorage.getItem(STORAGE_KEYS.CATEGORIES);
           if (raw === null) return [...DEFAULT_CATEGORIES];
           const parsed = JSON.parse(raw);
-          return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_CATEGORIES];
+          return Array.isArray(parsed) ? parsed : [...DEFAULT_CATEGORIES];
         } catch (_) {
           return [...DEFAULT_CATEGORIES];
         }
@@ -963,9 +1014,7 @@
       function switchTab(tab) {
         closeAllDeleteBadges(null);
         activeTab = tab;
-        if (tab === 'main') {
-          selectedCategoryId = null;
-        }
+        if (tab === 'main') selectedCategoryId = null;
         render();
       }
 
@@ -983,16 +1032,16 @@
 
       /* ---------------- Delete Badge Helpers ---------------- */
       function closeAllDeleteBadges(exceptId = null) {
-        activeDeleteCardId = exceptId;
-        document.querySelectorAll('.task-card.show-delete').forEach((el) => {
+        activeDeleteId = exceptId;
+        document.querySelectorAll('.show-delete').forEach((el) => {
           if (el.dataset.id !== exceptId) el.classList.remove('show-delete');
         });
       }
 
       document.addEventListener('pointerdown', (e) => {
-        if (!activeDeleteCardId) return;
-        const card = e.target.closest('.task-card');
-        if (!card || card.dataset.id !== activeDeleteCardId) {
+        if (!activeDeleteId) return;
+        const targetCard = e.target.closest('.task-card, .folder-card');
+        if (!targetCard || targetCard.dataset.id !== activeDeleteId) {
           closeAllDeleteBadges(null);
         }
       });
@@ -1009,24 +1058,20 @@
           ? categories.find((c) => c.id === selectedCategoryId)
           : null;
 
-        // Header title & back button
         if (activeTab === 'main') {
           headerTitle.textContent = 'Checklist';
           backBtn.classList.remove('visible');
           taskInput.placeholder = 'Add a task...';
         } else if (activeCat) {
-          headerTitle.textContent = activeCat.name;
+          headerTitle.textContent = `${activeCat.icon || ''} ${activeCat.name}`.trim();
           backBtn.classList.add('visible');
           taskInput.placeholder = `Add to ${activeCat.name}...`;
         } else {
           headerTitle.textContent = 'Categories';
           backBtn.classList.remove('visible');
+          taskInput.placeholder = 'Add a task to a category...';
         }
 
-        // Input bar visibility (shown on Main Page and inside a specific Category folder)
-        taskForm.classList.toggle('hidden', isCategoryFolderOverview);
-
-        // Toggle between Task List and Category Folders Grid
         if (isCategoryFolderOverview) {
           taskListEl.style.display = 'none';
           emptyStateEl.classList.remove('visible');
@@ -1053,23 +1098,107 @@
 
           const card = document.createElement('div');
           card.className = 'folder-card';
-          card.innerHTML = `
-            <div class="folder-top">
-              <div class="folder-icon">${cat.icon || '📁'}</div>
-              <div class="folder-count">${remainingCount}</div>
-            </div>
-            <div class="folder-name">${escapeHtml(cat.name)}</div>
-          `;
+          card.dataset.id = cat.id;
+          if (activeDeleteId === cat.id) card.classList.add('show-delete');
+
+          const topRow = document.createElement('div');
+          topRow.className = 'folder-top';
+
+          const iconEl = document.createElement('div');
+          iconEl.className = 'folder-icon';
+          iconEl.title = 'Tap to change emoji';
+          iconEl.textContent = cat.icon || '📁';
+          iconEl.addEventListener('pointerdown', (e) => e.stopPropagation());
+          iconEl.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeAllDeleteBadges(null);
+            openCategoryEditor(cat);
+          });
+
+          const countEl = document.createElement('div');
+          countEl.className = 'folder-count';
+          countEl.textContent = remainingCount;
+
+          topRow.appendChild(iconEl);
+          topRow.appendChild(countEl);
+
+          const nameEl = document.createElement('div');
+          nameEl.className = 'folder-name';
+          nameEl.textContent = cat.name;
+
+          const deleteBtn = document.createElement('button');
+          deleteBtn.type = 'button';
+          deleteBtn.className = 'delete-badge';
+          deleteBtn.setAttribute('aria-label', 'Remove category');
+          deleteBtn.innerHTML =
+            '<svg viewBox="0 0 24 24" fill="none">' +
+            '<line x1="18" y1="6" x2="6" y2="18"></line>' +
+            '<line x1="6" y1="6" x2="18" y2="18"></line>' +
+            '</svg>';
+          deleteBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+          deleteBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            disintegrateAndRemoveCategory(card, cat.id);
+          });
+
+          let holdTimer = null;
+          let held = false;
+          let startX = 0;
+          let startY = 0;
+
+          const cancelFolderHold = () => {
+            if (holdTimer) {
+              clearTimeout(holdTimer);
+              holdTimer = null;
+            }
+            card.classList.remove('pressing');
+          };
+
+          card.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('.folder-icon') || e.target.closest('.delete-badge')) return;
+            held = false;
+            startX = e.clientX;
+            startY = e.clientY;
+            card.classList.add('pressing');
+
+            holdTimer = setTimeout(() => {
+              holdTimer = null;
+              held = true;
+              card.classList.remove('pressing');
+              closeAllDeleteBadges(cat.id);
+              card.classList.add('show-delete');
+            }, 480);
+          });
+
+          card.addEventListener('pointermove', (e) => {
+            if (!holdTimer) return;
+            if (Math.abs(e.clientX - startX) > 10 || Math.abs(e.clientY - startY) > 10) {
+              cancelFolderHold();
+            }
+          });
+
+          card.addEventListener('pointerup', cancelFolderHold);
+          card.addEventListener('pointercancel', cancelFolderHold);
 
           card.addEventListener('click', () => {
+            if (held) {
+              held = false;
+              return;
+            }
+            if (activeDeleteId === cat.id) {
+              closeAllDeleteBadges(null);
+              return;
+            }
             selectedCategoryId = cat.id;
             render();
           });
 
+          card.appendChild(topRow);
+          card.appendChild(nameEl);
+          card.appendChild(deleteBtn);
           categoriesGrid.appendChild(card);
         });
 
-        // "+ New Category" card
         const addFolderCard = document.createElement('div');
         addFolderCard.className = 'folder-card new-folder-card';
         addFolderCard.innerHTML = `
@@ -1079,7 +1208,7 @@
           </svg>
           <span>New Category</span>
         `;
-        addFolderCard.addEventListener('click', openNewCategoryModal);
+        addFolderCard.addEventListener('click', () => openCategoryEditor(null));
         categoriesGrid.appendChild(addFolderCard);
       }
 
@@ -1101,7 +1230,7 @@
           const li = document.createElement('li');
           li.className = 'task-card' + (task.completed ? ' completed' : '');
           li.dataset.id = task.id;
-          if (activeDeleteCardId === task.id) li.classList.add('show-delete');
+          if (activeDeleteId === task.id) li.classList.add('show-delete');
 
           const checkboxBtn = document.createElement('button');
           checkboxBtn.type = 'button';
@@ -1181,7 +1310,7 @@
         });
       }
 
-      /* ---------------- Add Task & Long-Press + Category Assignment ---------------- */
+      /* ---------------- Add Task & Category Assignment ---------------- */
       function addTaskItem(text, targetCategoryId) {
         const clean = text.trim();
         if (!clean) return;
@@ -1207,11 +1336,18 @@
           suppressNextAddClick = false;
           return;
         }
+        if (activeTab === 'categories' && !selectedCategoryId) {
+          if (categories.length === 0) {
+            openCategoryEditor(null);
+            return;
+          }
+          openCategoryPicker();
+          return;
+        }
         const targetCat = activeTab === 'categories' ? selectedCategoryId : null;
         addTaskItem(taskInput.value, targetCat);
       });
 
-      // Press & Hold on + button opens category picker
       let addHoldTimer = null;
 
       addBtn.addEventListener('pointerdown', () => {
@@ -1273,33 +1409,74 @@
         if (e.target === pickerModal) closeCategoryPicker();
       });
 
-      /* ---------------- New Category Modal ---------------- */
-      function openNewCategoryModal() {
-        newCatInput.value = '';
-        newCatModal.classList.add('open');
-        setTimeout(() => newCatInput.focus(), 60);
+      /* ---------------- Category Create & Edit Modal (Keyboard Emoji Input) ---------------- */
+      function extractEmoji(raw) {
+        const trimmed = (raw || '').trim();
+        if (!trimmed) return '';
+        if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+          const seg = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+          const first = Array.from(seg.segment(trimmed))[0];
+          return first ? first.segment : '';
+        }
+        return Array.from(trimmed)[0] || '';
       }
 
-      function closeNewCategoryModal() {
-        newCatModal.classList.remove('open');
-      }
-
-      newCatCancelBtn.addEventListener('click', closeNewCategoryModal);
-      newCatModal.addEventListener('click', (e) => {
-        if (e.target === newCatModal) closeNewCategoryModal();
+      catEmojiInput.addEventListener('input', () => {
+        const emoji = extractEmoji(catEmojiInput.value);
+        catEmojiInput.value = emoji;
       });
 
-      newCatCreateBtn.addEventListener('click', () => {
-        const name = newCatInput.value.trim();
+      function openCategoryEditor(existingCat) {
+        if (existingCat) {
+          editingCategoryId = existingCat.id;
+          catEditorTitle.textContent = 'Edit Category';
+          catEditorSub.textContent = 'Edit name or tap the emoji box to pick any emoji from your keyboard';
+          catNameInput.value = existingCat.name;
+          catEmojiInput.value = existingCat.icon || '📁';
+          catEditorSaveBtn.textContent = 'Save';
+        } else {
+          editingCategoryId = null;
+          catEditorTitle.textContent = 'New Category';
+          catEditorSub.textContent = 'Enter a name and tap the emoji box to use your keyboard emoji';
+          catNameInput.value = '';
+          catEmojiInput.value = '📁';
+          catEditorSaveBtn.textContent = 'Create';
+        }
+        catEditorModal.classList.add('open');
+        setTimeout(() => catNameInput.focus(), 60);
+      }
+
+      function closeCategoryEditor() {
+        catEditorModal.classList.remove('open');
+        editingCategoryId = null;
+      }
+
+      catEditorCancelBtn.addEventListener('click', closeCategoryEditor);
+      catEditorModal.addEventListener('click', (e) => {
+        if (e.target === catEditorModal) closeCategoryEditor();
+      });
+
+      catEditorSaveBtn.addEventListener('click', () => {
+        const name = catNameInput.value.trim();
         if (!name) return;
-        const newCat = {
-          id: 'cat_' + Date.now(),
-          name,
-          icon: '📁'
-        };
-        categories.push(newCat);
+        const icon = extractEmoji(catEmojiInput.value) || '📁';
+
+        if (editingCategoryId) {
+          const target = categories.find((c) => c.id === editingCategoryId);
+          if (target) {
+            target.name = name;
+            target.icon = icon;
+          }
+        } else {
+          categories.push({
+            id: 'cat_' + Date.now(),
+            name,
+            icon
+          });
+        }
+
         saveCategories();
-        closeNewCategoryModal();
+        closeCategoryEditor();
         render();
       });
 
@@ -1311,7 +1488,7 @@
           .replace(/"/g, '&quot;');
       }
 
-      /* ---------------- Thanos-Snap Dust Disintegration ---------------- */
+      /* ---------------- Thanos-Snap Dust Disintegration (Tasks & Categories) ---------------- */
       let particles = [];
       let animFrameId = null;
 
@@ -1324,15 +1501,16 @@
       resizeCanvas();
       window.addEventListener('resize', resizeCanvas);
 
-      function disintegrateAndRemove(cardEl, taskId) {
-        if (cardEl.dataset.deleting === '1') return;
-        cardEl.dataset.deleting = '1';
+      function disintegrateElement(el, onComplete) {
+        if (el.dataset.deleting === '1') return;
+        el.dataset.deleting = '1';
 
-        const rect = cardEl.getBoundingClientRect();
+        const rect = el.getBoundingClientRect();
         const cardBg = isDark ? '#1C1C1E' : '#F2F2F7';
         const textColor = isDark ? '#E5E5EA' : '#3A3A3C';
+        const particleCount = Math.min(280, Math.max(180, Math.round((rect.width * rect.height) / 45)));
 
-        for (let i = 0; i < 200; i++) {
+        for (let i = 0; i < particleCount; i++) {
           const rx = Math.random();
           const ry = Math.random();
           particles.push({
@@ -1348,16 +1526,33 @@
           });
         }
 
-        cardEl.classList.add('vanishing');
-        activeDeleteCardId = null;
+        el.classList.add('vanishing');
+        activeDeleteId = null;
 
         setTimeout(() => {
-          tasks = tasks.filter((t) => t.id !== taskId);
-          saveTasks();
-          render();
+          onComplete();
         }, 160);
 
         if (!animFrameId) runParticleLoop();
+      }
+
+      function disintegrateAndRemove(cardEl, taskId) {
+        disintegrateElement(cardEl, () => {
+          tasks = tasks.filter((t) => t.id !== taskId);
+          saveTasks();
+          render();
+        });
+      }
+
+      function disintegrateAndRemoveCategory(folderEl, catId) {
+        disintegrateElement(folderEl, () => {
+          categories = categories.filter((c) => c.id !== catId);
+          tasks = tasks.filter((t) => t.categoryId !== catId);
+          if (selectedCategoryId === catId) selectedCategoryId = null;
+          saveCategories();
+          saveTasks();
+          render();
+        });
       }
 
       function runParticleLoop() {
