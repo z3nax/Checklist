@@ -5,62 +5,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Checklist</title>
 
-    <!-- Mobile PWA Standalone Meta Tags -->
+    <!-- Standalone Home Screen Web App Meta Tags -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" id="apple-status-bar-meta">
     <meta name="apple-mobile-web-app-title" content="Checklist">
-    <meta name="theme-color" content="#F2F2F7" id="meta-theme-color">
+    <meta name="theme-color" content="#FFFFFF" id="meta-theme-color">
 
-    <!-- Inline SVG Touch Icon & Favicon (Zero External Network Dependencies) -->
+    <!-- Inline SVG App Icon & Favicon (Zero External Dependencies) -->
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231C1C1E'/%3E%3Crect x='46' y='46' width='88' height='88' rx='22' fill='%2334C759'/%3E%3Cpath d='M68 92l15 15 31-33' fill='none' stroke='%23FFFFFF' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2334C759'/%3E%3Cpath d='M18 33l9 9 19-20' fill='none' stroke='%23FFFFFF' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
-    <!-- Inline Web App Manifest Data URI for Standalone Home Screen Launch -->
-    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Checklist%22%2C%22short_name%22%3A%22Checklist%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F2F2F7%22%2C%22theme_color%22%3A%22%23F2F2F7%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520192%2520192%27%253E%253Crect%2520width%3D%27192%27%2520height%3D%27192%27%2520rx%3D%2742%27%2520fill%3D%27%25231C1C1E%27%2F%253E%253Crect%2520x%3D%2748%27%2520y%3D%2748%27%2520width%3D%2796%27%2520height%3D%2796%27%2520rx%3D%2724%27%2520fill%3D%27%252334C759%27%2F%253E%253Cpath%2520d%3D%27M72%252098l16%252016%252034-36%27%2520fill%3D%27none%27%2520stroke%3D%27%2523FFFFFF%27%2520stroke-width%3D%2713%27%2520stroke-linecap%3D%27round%27%2520stroke-linejoin%3D%27round%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+    <!-- Inline Web App Manifest for Standalone Launch -->
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Checklist%22%2C%22short_name%22%3A%22Checklist%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FFFFFF%22%2C%22theme_color%22%3A%22%23FFFFFF%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520192%2520192%27%253E%253Crect%2520width%3D%27192%27%2520height%3D%27192%27%2520rx%3D%2742%27%2520fill%3D%27%25231C1C1E%27%2F%253E%253Crect%2520x%3D%2748%27%2520y%3D%2748%27%2520width%3D%2796%27%2520height%3D%2796%27%2520rx%3D%2724%27%2520fill%3D%27%252334C759%27%2F%253E%253Cpath%2520d%3D%27M72%252098l16%252016%252034-36%27%2520fill%3D%27none%27%2520stroke%3D%27%2523FFFFFF%27%2520stroke-width%3D%2713%27%2520stroke-linecap%3D%27round%27%2520stroke-linejoin%3D%27round%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
 
     <style>
         /* =========================================================
-           1. Design Tokens & Light / Dark Mode Variables
+           1. Theme Variables (Strict Light & True-Black Dark Mode)
            ========================================================= */
         :root {
-            --outer-bg: #E5E5EA;
-            --bg-screen: #F2F2F7;
-            --bg-card: #FFFFFF;
-            --bg-input: #E5E5EA;
-            --bg-footer: #F2F2F7;
+            --bg-primary: #FFFFFF;
+            --bg-surface: #F2F2F7;
+            --bg-card: #F8F8FA;
+            --bg-input: #F2F2F7;
             --text-primary: #000000;
             --text-secondary: #6E6E73;
-            --border-card: rgba(60, 60, 67, 0.12);
+            --border-subtle: rgba(60, 60, 67, 0.14);
             --border-checkbox: #B8B8BE;
-            --shell-border: rgba(0, 0, 0, 0.08);
-            --icon-btn-bg: #FFFFFF;
-            --icon-btn-border: rgba(60, 60, 67, 0.12);
-            --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.045);
-            --card-armed-shadow: 0 6px 18px rgba(255, 59, 48, 0.18);
+            --icon-btn-bg: #F2F2F7;
+            --card-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+            --card-armed-shadow: 0 6px 18px rgba(255, 59, 48, 0.2);
             --safe-top: env(safe-area-inset-top, 0px);
             --safe-bottom: env(safe-area-inset-bottom, 0px);
         }
 
+        html.dark-mode,
         body.dark-mode {
-            --outer-bg: #09090B;
-            --bg-screen: #000000;
+            --bg-primary: #000000;
+            --bg-surface: #000000;
             --bg-card: #1C1C1E;
-            --bg-input: #2C2C2E;
-            --bg-footer: #000000;
+            --bg-input: #1C1C1E;
             --text-primary: #FFFFFF;
             --text-secondary: #98989F;
-            --border-card: #2C2C2E;
+            --border-subtle: #2C2C2E;
             --border-checkbox: #545458;
-            --shell-border: rgba(255, 255, 255, 0.08);
             --icon-btn-bg: #1C1C1E;
-            --icon-btn-border: #2C2C2E;
-            --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
-            --card-armed-shadow: 0 6px 20px rgba(255, 69, 58, 0.26);
+            --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+            --card-armed-shadow: 0 6px 20px rgba(255, 69, 58, 0.28);
         }
 
         /* =========================================================
-           2. Global Reset & Native Touch Ergonomics
+           2. Global Reset & Touch Ergonomics
            ========================================================= */
         *, *::before, *::after {
             box-sizing: border-box;
@@ -76,52 +71,36 @@
             -webkit-user-select: text;
         }
 
-        html {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            min-height: 100vh;
-            min-height: 100dvh;
-            background-color: var(--bg-screen);
-        }
-
+        html,
         body {
             margin: 0;
             padding: 0;
             width: 100%;
-            min-height: 100vh;
-            min-height: 100dvh;
             height: 100%;
+            height: 100dvh;
             overflow: hidden;
-            background-color: var(--outer-bg);
-            transition: background-color 0.22s ease;
-        }
-
-        @media (max-width: 430px) {
-            body {
-                background-color: var(--bg-screen);
-            }
+            overscroll-behavior: none;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
 
         /* =========================================================
-           3. Full-Bleed Standalone PWA & 414x896 Aspect Container
+           3. Full-Bleed Mobile App Shell (414x896 Aspect Container)
            ========================================================= */
         .app-shell {
             position: fixed;
             inset: 0;
             width: 100%;
             max-width: 414px;
-            min-height: 100vh;
-            min-height: 100dvh;
-            height: 100%;
+            height: 100dvh;
             margin: 0 auto;
-            background-color: var(--bg-screen);
+            background-color: var(--bg-primary);
             color: var(--text-primary);
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            transition: background-color 0.22s ease, color 0.22s ease;
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
 
         @media (max-width: 430px) {
@@ -132,29 +111,27 @@
 
         @media (min-width: 431px) {
             .app-shell {
-                border-left: 1px solid var(--shell-border);
-                border-right: 1px solid var(--shell-border);
-                box-shadow: 0 0 40px rgba(0, 0, 0, 0.12);
+                border-left: 1px solid var(--border-subtle);
+                border-right: 1px solid var(--border-subtle);
+                box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
             }
         }
 
         /* =========================================================
-           4. Crisp Header with Explicit Safe-Area-Inset-Top Padding
+           4. Fixed Minimalist Header (Crisp, Unblurred, Safe-Area Top)
            ========================================================= */
-        .app-header {
-            position: relative;
+        .header {
+            flex-shrink: 0;
+            background-color: var(--bg-primary);
             padding-top: calc(14px + var(--safe-top));
             padding-right: 20px;
             padding-bottom: 12px;
             padding-left: 20px;
-            background-color: var(--bg-screen);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            flex-shrink: 0;
             z-index: 20;
-            transform: translateZ(0);
-            transition: background-color 0.22s ease;
+            transition: background-color 0.2s ease;
         }
 
         .app-title {
@@ -172,12 +149,12 @@
             gap: 10px;
         }
 
-        .header-icon-btn {
+        .icon-btn {
             width: 36px;
             height: 36px;
             border-radius: 9999px;
             background-color: var(--icon-btn-bg);
-            border: 1px solid var(--icon-btn-border);
+            border: 1px solid var(--border-subtle);
             color: var(--text-primary);
             display: flex;
             align-items: center;
@@ -185,14 +162,14 @@
             cursor: pointer;
             flex-shrink: 0;
             text-decoration: none;
-            transition: transform 0.15s ease, background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+            transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
         }
 
-        .header-icon-btn:hover {
+        .icon-btn:hover {
             transform: scale(1.06);
         }
 
-        .header-icon-btn:active {
+        .icon-btn:active {
             transform: scale(0.94);
         }
 
@@ -210,16 +187,19 @@
         }
 
         /* =========================================================
-           5. Scrollable Checklist Container & Empty State
+           5. Independent Scrollable Checklist Area
            ========================================================= */
         .task-list {
             flex: 1 1 auto;
             min-height: 0;
             overflow-y: auto;
             overflow-x: visible;
-            padding: 8px 20px 20px 20px;
-            position: relative;
             -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            padding: 8px 20px 20px 20px;
+            background-color: var(--bg-primary);
+            position: relative;
+            transition: background-color 0.2s ease;
         }
 
         .task-list::-webkit-scrollbar {
@@ -244,6 +224,7 @@
             justify-content: center;
             padding: 0 32px 24px 32px;
             text-align: center;
+            background-color: var(--bg-primary);
         }
 
         .empty-icon-wrap {
@@ -251,7 +232,7 @@
             height: 56px;
             border-radius: 16px;
             background-color: var(--bg-card);
-            border: 1px solid var(--border-card);
+            border: 1px solid var(--border-subtle);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -268,6 +249,7 @@
             margin: 0;
             font-size: 17px;
             font-weight: 600;
+            color: var(--text-primary);
         }
 
         .empty-sub {
@@ -277,7 +259,7 @@
         }
 
         /* =========================================================
-           6. Task Slot, Card & Square Checkbox
+           6. Task Card & Tactile 24x24px Square Checkbox
            ========================================================= */
         .task-slot {
             position: relative;
@@ -303,7 +285,7 @@
         .task-card {
             position: relative;
             background-color: var(--bg-card);
-            border: 1px solid var(--border-card);
+            border: 1px solid var(--border-subtle);
             border-radius: 16px;
             padding: 15px 16px;
             display: flex;
@@ -313,7 +295,7 @@
             overflow: visible;
             cursor: pointer;
             touch-action: pan-y;
-            transition: background-color 0.22s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .task-card.armed {
@@ -384,7 +366,7 @@
         }
 
         /* =========================================================
-           7. Top-Right Delete Badge (28px x 28px, Zero Shake)
+           7. Unclipped Top-Right Floating Red Trash Badge (Zero Shake)
            ========================================================= */
         .delete-badge {
             position: absolute;
@@ -396,8 +378,8 @@
             border-radius: 9999px;
             background-color: #FF3B30;
             color: #FFFFFF;
-            border: 2px solid var(--bg-screen);
-            box-shadow: 0 4px 10px rgba(255, 59, 48, 0.38);
+            border: 2px solid var(--bg-primary);
+            box-shadow: 0 4px 10px rgba(255, 59, 48, 0.4);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -426,19 +408,22 @@
         }
 
         /* =========================================================
-           8. Flush Bottom Input Dock with Safe-Area-Inset-Bottom
+           8. Fixed Bottom Input Dock (Flush with Safe-Area Bottom)
            ========================================================= */
-        .bottom-dock {
-            position: relative;
+        .input-dock {
             flex-shrink: 0;
-            background-color: var(--bg-footer);
-            border-top: 1px solid var(--border-card);
+            background-color: var(--bg-primary);
+            border-top: 1px solid var(--border-subtle);
             padding-top: 12px;
             padding-right: 16px;
             padding-bottom: calc(12px + var(--safe-bottom));
             padding-left: 16px;
             z-index: 30;
-            transition: background-color 0.22s ease, border-color 0.22s ease;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .app-shell.keyboard-open .input-dock {
+            padding-bottom: 12px;
         }
 
         .add-form {
@@ -452,12 +437,12 @@
             height: 44px;
             background-color: var(--bg-input);
             color: var(--text-primary);
-            border: 1px solid transparent;
+            border: 1px solid var(--border-subtle);
             border-radius: 9999px;
             padding: 0 18px;
             font-size: 16px;
             outline: none;
-            transition: background-color 0.22s ease, color 0.22s ease, border-color 0.2s ease;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
         }
 
         .task-input::placeholder {
@@ -498,7 +483,7 @@
         }
 
         /* =========================================================
-           9. Non-Blocking Overlay Canvas for Thanos-Snap Dust
+           9. Overlay Canvas for Thanos-Snap Dust Disintegration
            ========================================================= */
         .dust-canvas {
             position: absolute;
@@ -515,36 +500,36 @@
     <div id="app-shell" class="app-shell">
 
         <!-- Minimalist Header -->
-        <header class="app-header">
+        <header class="header">
             <h1 class="app-title">Checklist</h1>
             <div class="header-actions">
-                <!-- GitHub Octocat Link Button (36px x 36px) -->
+                <!-- GitHub Profile Link Button (36x36px) -->
                 <a
                     href="https://github.com/z3nax"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub profile"
                     title="github.com/z3nax"
-                    class="header-icon-btn"
+                    class="icon-btn"
                 >
                     <svg class="header-svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
                     </svg>
                 </a>
 
-                <!-- Dark Mode Toggle Button (36px x 36px) -->
+                <!-- Light / Dark Mode Toggle Button (36x36px) -->
                 <button
                     type="button"
                     id="theme-toggle-btn"
                     aria-label="Toggle Dark Mode"
                     title="Toggle Dark Mode"
-                    class="header-icon-btn"
+                    class="icon-btn"
                 >
-                    <!-- Moon Icon (Shown in Light Mode) -->
+                    <!-- Moon Icon (Light Mode) -->
                     <svg id="icon-moon" class="header-svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
                     </svg>
-                    <!-- Sun Icon (Shown in Dark Mode) -->
+                    <!-- Sun Icon (Dark Mode) -->
                     <svg id="icon-sun" class="header-svg sun-svg hidden" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="12" cy="12" r="4"/>
                         <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
@@ -553,7 +538,7 @@
             </div>
         </header>
 
-        <!-- Scrollable Checklist Container -->
+        <!-- Independent Scrollable Checklist Container -->
         <main id="task-list" class="task-list" aria-label="Checklist items"></main>
 
         <!-- Empty State -->
@@ -567,8 +552,8 @@
             <p class="empty-sub">Add a task below to get started.</p>
         </div>
 
-        <!-- Flush Bottom Input Bar -->
-        <footer class="bottom-dock">
+        <!-- Fixed Bottom Input Dock -->
+        <footer class="input-dock">
             <form id="add-task-form" class="add-form">
                 <input
                     type="text"
@@ -596,12 +581,12 @@
             'use strict';
 
             /* =========================================================
-               Constants & Default Seeded 4-Step Instructions
+               Constants & Default Guide Tasks
                ========================================================= */
             const TASKS_STORAGE_KEY = 'mobile_checklist_tasks_v1';
             const THEME_STORAGE_KEY = 'mobile_checklist_theme_v1';
             const DRAFT_STORAGE_KEY = 'mobile_checklist_draft_v1';
-            const OFFLINE_CACHE_NAME = 'mobile-checklist-offline-v1';
+            const OFFLINE_CACHE_NAME = 'mobile-checklist-offline-v2';
             const HOLD_DURATION_MS = 450;
             const MOVE_TOLERANCE_PX = 10;
 
@@ -654,22 +639,18 @@
                 memoryFallback[key] = value;
                 try {
                     window.localStorage.setItem(key, value);
-                } catch (_) {
-                    // Gracefully ignore storage quota / sandbox errors
-                }
+                } catch (_) {}
             }
 
             function removeStorage(key) {
                 delete memoryFallback[key];
                 try {
                     window.localStorage.removeItem(key);
-                } catch (_) {
-                    // Gracefully ignore storage errors
-                }
+                } catch (_) {}
             }
 
             /* =========================================================
-               Offline Service Worker & Cache Registration (HTTP/HTTPS)
+               Offline Service Worker & Cache Registration
                ========================================================= */
             function registerOfflineCapabilities() {
                 try {
@@ -732,22 +713,17 @@
                         const swUrl = URL.createObjectURL(blob);
                         navigator.serviceWorker.register(swUrl).catch(() => {});
                     }
-                } catch (_) {
-                    // Fallback cleanly to localStorage-only persistence
-                }
+                } catch (_) {}
             }
 
             /* =========================================================
-               Application State
+               Application State & DOM References
                ========================================================= */
             let tasks = loadInitialTasks();
             let isDarkMode = readStorage(THEME_STORAGE_KEY) === 'dark';
             let armedTaskId = null;
             const disintegratingIds = new Set();
 
-            /* =========================================================
-               DOM References
-               ========================================================= */
             const appShellEl = document.getElementById('app-shell');
             const taskListEl = document.getElementById('task-list');
             const emptyStateEl = document.getElementById('empty-state');
@@ -757,8 +733,58 @@
             const iconMoon = document.getElementById('icon-moon');
             const iconSun = document.getElementById('icon-sun');
             const metaThemeColor = document.getElementById('meta-theme-color');
+            const statusBarMeta = document.getElementById('apple-status-bar-meta');
             const dustCanvas = document.getElementById('dust-canvas');
             const ctx = dustCanvas.getContext('2d');
+
+            /* =========================================================
+               VisualViewport Keyboard Resize Handler
+               Keeps header pinned at top and checklist visible above keyboard
+               ========================================================= */
+            function syncViewportToKeyboard() {
+                if (!window.visualViewport) return;
+
+                const vv = window.visualViewport;
+                const heightDiff = window.innerHeight - vv.height;
+                const isKeyboardOpen = heightDiff > 120;
+
+                appShellEl.style.height = vv.height + 'px';
+                appShellEl.style.top = vv.offsetTop + 'px';
+
+                if (isKeyboardOpen) {
+                    appShellEl.classList.add('keyboard-open');
+                } else {
+                    appShellEl.classList.remove('keyboard-open');
+                    appShellEl.style.top = '0px';
+                }
+
+                if (window.scrollY !== 0) {
+                    window.scrollTo(0, 0);
+                }
+
+                resizeDustCanvas();
+            }
+
+            if (window.visualViewport) {
+                window.visualViewport.addEventListener('resize', syncViewportToKeyboard);
+                window.visualViewport.addEventListener('scroll', syncViewportToKeyboard);
+            }
+
+            taskInput.addEventListener('focus', () => {
+                setTimeout(() => {
+                    syncViewportToKeyboard();
+                    taskListEl.scrollTo({
+                        top: taskListEl.scrollHeight,
+                        behavior: 'smooth'
+                    });
+                }, 60);
+            });
+
+            taskInput.addEventListener('blur', () => {
+                setTimeout(() => {
+                    syncViewportToKeyboard();
+                }, 60);
+            });
 
             /* =========================================================
                Task & Draft Persistence
@@ -783,9 +809,7 @@
                                 updatedAt: typeof item.updatedAt === 'number' ? item.updatedAt : Date.now()
                             }));
                     }
-                } catch (_) {
-                    // Fallback to defaults if corrupted
-                }
+                } catch (_) {}
                 return DEFAULT_TASKS.map(item => ({ ...item }));
             }
 
@@ -810,22 +834,23 @@
             }
 
             /* =========================================================
-               Light / Dark Mode Management
+               Strict Light / True-Black Dark Mode Management
                ========================================================= */
             function applyTheme(dark) {
                 isDarkMode = Boolean(dark);
-                const statusBarMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
                 if (isDarkMode) {
+                    document.documentElement.classList.add('dark-mode');
                     document.body.classList.add('dark-mode');
                     iconMoon.classList.add('hidden');
                     iconSun.classList.remove('hidden');
                     if (metaThemeColor) metaThemeColor.setAttribute('content', '#000000');
-                    if (statusBarMeta) statusBarMeta.setAttribute('content', 'black-translucent');
+                    if (statusBarMeta) statusBarMeta.setAttribute('content', 'black');
                 } else {
+                    document.documentElement.classList.remove('dark-mode');
                     document.body.classList.remove('dark-mode');
                     iconSun.classList.add('hidden');
                     iconMoon.classList.remove('hidden');
-                    if (metaThemeColor) metaThemeColor.setAttribute('content', '#F2F2F7');
+                    if (metaThemeColor) metaThemeColor.setAttribute('content', '#FFFFFF');
                     if (statusBarMeta) statusBarMeta.setAttribute('content', 'default');
                 }
                 writeStorage(THEME_STORAGE_KEY, isDarkMode ? 'dark' : 'light');
@@ -944,14 +969,12 @@
                 renderTasks(taskId);
             }
 
-            // Prevent native context menu on long press
             taskListEl.addEventListener('contextmenu', (e) => {
                 if (e.target.closest('.task-card')) {
                     e.preventDefault();
                 }
             });
 
-            // Pointer Down on Task List
             taskListEl.addEventListener('pointerdown', (e) => {
                 if (e.button !== undefined && e.button !== 0) return;
 
@@ -998,7 +1021,6 @@
                 };
             });
 
-            // Pointer Move (Cancel hold if user scrolls > 10px)
             window.addEventListener('pointermove', (e) => {
                 if (!activeGesture || e.pointerId !== activeGesture.pointerId) return;
                 const dx = Math.abs(e.clientX - activeGesture.startX);
@@ -1009,7 +1031,6 @@
                 }
             }, { passive: true });
 
-            // Pointer Up (Quick tap toggles checkbox unless hold triggered)
             window.addEventListener('pointerup', (e) => {
                 if (!activeGesture || e.pointerId !== activeGesture.pointerId) return;
                 const gesture = activeGesture;
@@ -1028,14 +1049,12 @@
                 }
             });
 
-            // Pointer Cancel (Scroll takeover)
             window.addEventListener('pointercancel', (e) => {
                 if (!activeGesture || e.pointerId !== activeGesture.pointerId) return;
                 clearHoldTimer();
                 activeGesture = null;
             });
 
-            // Keyboard Accessibility
             taskListEl.addEventListener('keydown', (e) => {
                 const card = e.target.closest('.task-card');
                 if (!card) return;
@@ -1049,7 +1068,6 @@
                 }
             });
 
-            // Fallback click suppression
             taskListEl.addEventListener('click', (e) => {
                 if (suppressNextClick) {
                     suppressNextClick = false;
@@ -1058,7 +1076,6 @@
                 }
             });
 
-            // Tap anywhere outside armed card to dismiss delete badge
             document.addEventListener('pointerdown', (e) => {
                 if (armedTaskId === null) return;
                 if (!e.target.closest('.task-card') && !e.target.closest('.delete-badge')) {
@@ -1109,7 +1126,7 @@
             });
 
             /* =========================================================
-               Thanos-Snap Dust Disintegration Engine (~250 Particles)
+               Thanos-Snap Dust Disintegration Engine (~240 Particles)
                ========================================================= */
             const dustParticles = [];
             let dustAnimationId = null;
@@ -1123,15 +1140,12 @@
             }
 
             window.addEventListener('resize', resizeDustCanvas);
-            if (window.visualViewport) {
-                window.visualViewport.addEventListener('resize', resizeDustCanvas);
-            }
             resizeDustCanvas();
 
             function getNaturalDustPalette(isCompleted) {
                 const basePalette = isDarkMode
                     ? ['#3A3A3C', '#636366', '#8E8E93', '#AEAEB2', '#D1D1D6', '#48484A']
-                    : ['#FFFFFF', '#E5E5EA', '#D1D1D6', '#AEAEB2', '#8E8E93', '#636366'];
+                    : ['#E5E5EA', '#D1D1D6', '#AEAEB2', '#8E8E93', '#636366', '#C7C7CC'];
 
                 if (isCompleted) {
                     return [...basePalette, '#34C759', '#30D158'];
@@ -1148,7 +1162,7 @@
                 const height = cardRect.height;
 
                 const palette = getNaturalDustPalette(isCompleted);
-                const particleCount = 250;
+                const particleCount = 240;
 
                 for (let i = 0; i < particleCount; i++) {
                     const normX = Math.random();
@@ -1241,7 +1255,6 @@
                     return;
                 }
 
-                // Disable interaction on the row and remove delete badge immediately
                 slotEl.classList.add('disintegrating');
                 const badgeEl = cardEl.querySelector('.delete-badge');
                 if (badgeEl) badgeEl.remove();
@@ -1250,7 +1263,6 @@
                 const cardRect = cardEl.getBoundingClientRect();
                 spawnDustForCard(cardRect, targetTask.completed);
 
-                // Sweep left-to-right mask across the card over 460ms
                 const sweepDuration = 460;
                 const startTime = performance.now();
 
@@ -1268,7 +1280,6 @@
                     if (progress < 1) {
                         requestAnimationFrame(sweepMask);
                     } else {
-                        // Smoothly collapse row height over 220ms
                         const currentHeight = slotEl.offsetHeight;
                         slotEl.style.maxHeight = currentHeight + 'px';
                         void slotEl.offsetHeight;
@@ -1313,6 +1324,7 @@
             applyTheme(isDarkMode);
             restoreDraftInput();
             renderTasks();
+            syncViewportToKeyboard();
             registerOfflineCapabilities();
         })();
     </script>
